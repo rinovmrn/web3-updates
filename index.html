@@ -550,63 +550,45 @@
         };
 
         async function loadSyncedDailyFeed() {
-    try {
-        const res = await fetch(`data/daily_feed.json?t=${Date.now()}`);
-        if (!res.ok) return;
-        const payload = await res.json();
-
-        // Update 4 sektor utama jika elemennya tersedia di halaman
-        if (payload?.sectors) {
-            const mapSectors = {
-                'feed-market': payload.sectors.market,
-                'feed-security': payload.sectors.security,
-                'feed-ai': payload.sectors.ai,
-                'feed-general': payload.sectors.general
-            };
-
-            Object.entries(mapSectors).forEach(([elId, items]) => {
-                const ul = document.getElementById(elId);
-                if (ul && Array.isArray(items) && items.length > 0) {
-                    ul.innerHTML = items.map((text, idx) => `
-                        <li class="flex items-start gap-2.5">
-                            <span class="mt-0.5 w-5 h-5 rounded-md bg-amber-500/15 text-amber-800 dark:text-[#E58E26] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                            <span>${String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
-                        </li>
-                    `).join('');
+            try {
+                const res = await fetch(`data/daily_feed.json?t=${Date.now()}`);
+                if (!res.ok) return;
+                const payload = await res.json();
+                if (payload?.sectors) {
+                    if (Array.isArray(payload.sectors.market) && payload.sectors.market.length) {
+                        curatedSectors.market = payload.sectors.market;
+                    }
+                    if (Array.isArray(payload.sectors.security) && payload.sectors.security.length) {
+                        curatedSectors.security = payload.sectors.security;
+                    }
+                    if (Array.isArray(payload.sectors.ai) && payload.sectors.ai.length) {
+                        curatedSectors.ai = payload.sectors.ai;
+                    }
+                    if (Array.isArray(payload.sectors.general) && payload.sectors.general.length) {
+                        curatedSectors.general = payload.sectors.general;
+                    }
                 }
-            });
+                if (Array.isArray(payload?.airdropPillars) && payload.airdropPillars.length) {
+                    curatedSectors.airdropPillars = payload.airdropPillars;
+                }
+                renderPublicSectors();
+                if (payload?.updatedAt) {
+                    const syncDate = new Date(payload.updatedAt);
+                    const formattedSync = syncDate.toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    const feedTimeEl = document.getElementById('feed-updated-time');
+                    if (feedTimeEl) {
+                        feedTimeEl.textContent = `Auto-synced: ${formattedSync}${payload.session ? ' • ' + payload.session : ''}`;
+                    }
+                }
+            } catch (err) {
+                console.warn('Using default sector snapshot:', err);
+            }
         }
-
-        // Update 4 pilar Airdrop & Campaign jika elemennya tersedia
-        const airdropGrid = document.getElementById('feed-airdrop-grid');
-        if (airdropGrid && Array.isArray(payload?.airdropPillars) && payload.airdropPillars.length > 0) {
-            airdropGrid.innerHTML = payload.airdropPillars.map(item => `
-                <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#16120F] border border-amber-900/15 dark:border-amber-500/20 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">${String(item.pillar).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${item.badgeColor || 'bg-amber-500/20 text-amber-800 dark:text-[#E58E26]'}">${String(item.badge).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
-                    </div>
-                    <p class="text-xs sm:text-[13px] text-slate-700 dark:text-amber-50/85 leading-relaxed">${String(item.text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
-                </div>
-            `).join('');
-        }
-
-        // Update label waktu sinkronisasi terakhir
-        const feedTimeEl = document.getElementById('feed-updated-time');
-        if (feedTimeEl && payload?.updatedAt) {
-            const syncDate = new Date(payload.updatedAt).toLocaleString('en-US', {
-                month: 'short',
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-            feedTimeEl.textContent = `Auto-synced: ${syncDate}${payload.session ? ' • ' + payload.session : ''}`;
-            feedTimeEl.dataset.autoSynced = "true";
-        }
-    } catch (err) {
-        console.warn('Menggunakan snapshot default:', err);
-    }
-}
 
         function updateDateHeader() {
             const now = new Date();
@@ -774,7 +756,8 @@
                     const rwaMap = {
                         chainlink: 'LINK', stellar: 'XLM', 'tether-gold': 'XAUT',
                         'ondo-us-dollar-yield': 'USDY', quant: 'QNT', 'pax-gold': 'PAXG',
-                        'ondo-finance': 'ONDO', algorand: 'ALGO'
+                        'ondo-finance': 'ONDO', algorand: 'ALGO', centrifuge: 'CFG',
+                        'realio-network': 'RIO'
                     };
                     marketWatchlistData.rwa.forEach(item => {
                         const foundId = Object.keys(rwaMap).find(k => rwaMap[k] === item.symbol);
@@ -784,6 +767,9 @@
                             item.change = data[foundId].usd_24h_change || item.change;
                         }
                     });
+
+                    // 2b. Fetch Live US Stocks Prices (NVDA, AAPL, MSFT, etc.) via Stooq proxy
+                    await syncUsStocksLive(marketWatchlistData.stocks);
 
                     renderMarketWatchlist();
                 }
@@ -803,7 +789,7 @@
                 if (statusEl) statusEl.textContent = cryptoSynced ? `Live API (${timeLabel})` : `Snapshot (${timeLabel})`;
                 if (tvlBadge) tvlBadge.textContent = tvlSynced ? `Live TVL (${timeLabel})` : `Updated (${timeLabel})`;
                 const feedTimeEl = document.getElementById('feed-updated-time');
-                if (feedTimeEl && !feedTimeEl.dataset.autoSynced) feedTimeEl.textContent = `Last synced at ${timeLabel}`;
+                if (feedTimeEl) feedTimeEl.textContent = `Last synced at ${timeLabel}`;
 
                 if (!isSilent) showToast('Live market & TVL data refreshed!');
             } catch (err) {
@@ -830,6 +816,61 @@
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                     : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
             }`;
+        }
+
+        async function syncUsStocksLive(stocksList) {
+            if (!Array.isArray(stocksList) || stocksList.length === 0) return;
+
+            const parseStooqCsv = (csvText) => {
+                const map = {};
+                const lines = String(csvText || '').trim().split(/\r?\n/);
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = lines[i].split(',');
+                    if (cols.length < 7) continue;
+                    const rawSymbol = cols[0].trim().toUpperCase().replace(/\.US$/, '');
+                    const openVal = parseFloat(cols[3]);
+                    const closeVal = parseFloat(cols[6]);
+                    if (!rawSymbol || Number.isNaN(closeVal) || closeVal <= 0) continue;
+                    const pctChange = (!Number.isNaN(openVal) && openVal > 0)
+                        ? ((closeVal - openVal) / openVal) * 100
+                        : null;
+                    map[rawSymbol] = { price: closeVal, change: pctChange };
+                }
+                return map;
+            };
+
+            const symbolsParam = stocksList.map(s => `${s.symbol.toLowerCase()}.us`).join('+');
+            const stooqDirectUrl = `https://stooq.com/q/l/?s=${symbolsParam}&f=sd2t2ohlcv&h&e=csv`;
+            const proxyEndpoints = [
+                `https://api.allorigins.win/raw?url=${encodeURIComponent(stooqDirectUrl)}`,
+                `https://corsproxy.io/?${encodeURIComponent(stooqDirectUrl)}`
+            ];
+
+            for (const endpoint of proxyEndpoints) {
+                try {
+                    const res = await fetch(endpoint);
+                    if (!res.ok) continue;
+                    const csv = await res.text();
+                    const quotes = parseStooqCsv(csv);
+                    const matchedCount = Object.keys(quotes).length;
+                    if (matchedCount > 0) {
+                        stocksList.forEach(item => {
+                            const q = quotes[item.symbol.toUpperCase()];
+                            if (q && typeof q.price === 'number') {
+                                item.price = q.price >= 100
+                                    ? `$${q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                    : `$${q.price.toFixed(2)}`;
+                                if (typeof q.change === 'number' && !Number.isNaN(q.change)) {
+                                    item.change = Number(q.change.toFixed(2));
+                                }
+                            }
+                        });
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('US stock feed endpoint skipped:', err.message);
+                }
+            }
         }
 
         function updateSentimentGauge(score, classification) {
