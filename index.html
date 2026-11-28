@@ -222,6 +222,64 @@
             </div>
         </section>
 
+        <!-- Section 1B: Live On-Chain Gas & Network Activity Bar -->
+        <section class="p-3.5 sm:p-4 rounded-2xl bg-[#FFFDF9]/95 dark:bg-[#221C18]/90 backdrop-blur-md border border-amber-950/15 dark:border-amber-500/20 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-orange-500/15 flex items-center justify-center text-orange-600 dark:text-orange-400 shrink-0">
+                        <i data-lucide="fuel" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">Live On-Chain Gas & Network Activity</h2>
+                            <span id="gas-sync-status" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">
+                                RPC Live
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-amber-200/60 hidden sm:block">Real-time execution fees across major L1 & L2 ecosystems</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full lg:w-auto flex-1 lg:max-w-3xl">
+                    <!-- Ethereum Gas -->
+                    <div class="px-3 py-2 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold text-slate-500 dark:text-amber-200/60 block">ETH MAINNET</span>
+                            <span id="eth-gas-value" class="text-xs sm:text-sm font-extrabold font-mono text-slate-950 dark:text-white">12.4 Gwei</span>
+                        </div>
+                        <span id="eth-gas-badge" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">Low</span>
+                    </div>
+
+                    <!-- Solana Priority Fee -->
+                    <div class="px-3 py-2 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold text-slate-500 dark:text-amber-200/60 block">SOLANA FEE</span>
+                            <span id="sol-gas-value" class="text-xs sm:text-sm font-extrabold font-mono text-slate-950 dark:text-white">0.000005 SOL</span>
+                        </div>
+                        <span id="sol-gas-badge" class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400">Fast</span>
+                    </div>
+
+                    <!-- Base L2 Gas -->
+                    <div class="px-3 py-2 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold text-slate-500 dark:text-amber-200/60 block">BASE L2</span>
+                            <span id="base-gas-value" class="text-xs sm:text-sm font-extrabold font-mono text-slate-950 dark:text-white">0.015 Gwei</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-400">Optimal</span>
+                    </div>
+
+                    <!-- Arbitrum One Gas -->
+                    <div class="px-3 py-2 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold text-slate-500 dark:text-amber-200/60 block">ARBITRUM</span>
+                            <span id="arb-gas-value" class="text-xs sm:text-sm font-extrabold font-mono text-slate-950 dark:text-white">0.010 Gwei</span>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-400">Optimal</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Section 2: Total TVL & Market Capitalization Feed (Crypto, RWA, US Stocks) -->
         <section class="p-5 rounded-2xl bg-[#FFFDF9]/95 dark:bg-[#221C18]/90 backdrop-blur-md border border-amber-950/15 dark:border-amber-500/20 shadow-sm space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -547,6 +605,9 @@
             loadSyncedDailyFeed();
             renderMarketWatchlist();
             syncLiveMarketData(true);
+            setInterval(() => {
+                syncOnChainGasBar();
+            }, 30000);
         };
 
         async function loadSyncedDailyFeed() {
@@ -786,6 +847,9 @@
                     }
                 }
 
+                // 4. Fetch Live On-Chain Gas Fees (ETH, Base, Arbitrum via Public RPC)
+                await syncOnChainGasBar();
+
                 const timeLabel = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
                 if (statusEl) statusEl.textContent = cryptoSynced ? `Live API (${timeLabel})` : `Snapshot (${timeLabel})`;
                 if (tvlBadge) tvlBadge.textContent = tvlSynced ? `Live TVL (${timeLabel})` : `Updated (${timeLabel})`;
@@ -819,6 +883,117 @@
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                     : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
             }`;
+        }
+
+        async function syncOnChainGasBar() {
+            const fetchRpcGasGwei = async (rpcUrls) => {
+                for (const url of rpcUrls) {
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_gasPrice', params: [], id: 1 })
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data?.result) {
+                            const wei = parseInt(data.result, 16);
+                            if (!Number.isNaN(wei) && wei > 0) {
+                                return wei / 1e9;
+                            }
+                        }
+                    } catch (_) {
+                        // Try next RPC endpoint
+                    }
+                }
+                return null;
+            };
+
+            const fetchSolanaFeeSol = async (rpcUrls) => {
+                for (const url of rpcUrls) {
+                    try {
+                        const res = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getRecentPrioritizationFees', params: [] })
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (Array.isArray(data?.result) && data.result.length > 0) {
+                            const recent = data.result.slice(-20);
+                            const avgMicroLamports = recent.reduce((acc, r) => acc + (Number(r.prioritizationFee) || 0), 0) / recent.length;
+                            const priorityLamports = (avgMicroLamports * 200000) / 1e6;
+                            const totalLamports = 5000 + priorityLamports;
+                            return totalLamports / 1e9;
+                        }
+                    } catch (_) {
+                        // Try next Solana RPC endpoint
+                    }
+                }
+                return null;
+            };
+
+            const [ethGwei, solFee, baseGwei, arbGwei] = await Promise.all([
+                fetchRpcGasGwei(['https://ethereum-rpc.publicnode.com', 'https://cloudflare-eth.com']),
+                fetchSolanaFeeSol(['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com']),
+                fetchRpcGasGwei(['https://mainnet.base.org', 'https://base-rpc.publicnode.com']),
+                fetchRpcGasGwei(['https://arb1.arbitrum.io/rpc', 'https://arbitrum-one-rpc.publicnode.com'])
+            ]);
+
+            let rpcSuccess = false;
+
+            if (ethGwei !== null) {
+                rpcSuccess = true;
+                const ethEl = document.getElementById('eth-gas-value');
+                const badgeEl = document.getElementById('eth-gas-badge');
+                if (ethEl) ethEl.textContent = `${ethGwei < 1 ? ethGwei.toFixed(2) : ethGwei.toFixed(1)} Gwei`;
+                if (badgeEl) {
+                    if (ethGwei <= 18) {
+                        badgeEl.textContent = 'Low';
+                        badgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400';
+                    } else if (ethGwei <= 40) {
+                        badgeEl.textContent = 'Normal';
+                        badgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400';
+                    } else {
+                        badgeEl.textContent = 'High';
+                        badgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-400';
+                    }
+                }
+            }
+
+            if (solFee !== null) {
+                rpcSuccess = true;
+                const solEl = document.getElementById('sol-gas-value');
+                const solBadgeEl = document.getElementById('sol-gas-badge');
+                if (solEl) solEl.textContent = `${solFee.toFixed(6)} SOL`;
+                if (solBadgeEl) {
+                    if (solFee <= 0.00005) {
+                        solBadgeEl.textContent = 'Fast';
+                        solBadgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400';
+                    } else {
+                        solBadgeEl.textContent = 'Busy';
+                        solBadgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400';
+                    }
+                }
+            }
+
+            if (baseGwei !== null) {
+                rpcSuccess = true;
+                const baseEl = document.getElementById('base-gas-value');
+                if (baseEl) baseEl.textContent = `${baseGwei < 0.1 ? baseGwei.toFixed(3) : baseGwei.toFixed(2)} Gwei`;
+            }
+
+            if (arbGwei !== null) {
+                rpcSuccess = true;
+                const arbEl = document.getElementById('arb-gas-value');
+                if (arbEl) arbEl.textContent = `${arbGwei < 0.1 ? arbGwei.toFixed(3) : arbGwei.toFixed(2)} Gwei`;
+            }
+
+            const gasStatusEl = document.getElementById('gas-sync-status');
+            if (gasStatusEl && rpcSuccess) {
+                const t = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                gasStatusEl.textContent = `RPC Live (${t})`;
+            }
         }
 
         async function syncUsStocksLive(stocksList) {
