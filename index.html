@@ -768,7 +768,7 @@
                         }
                     });
 
-                    // 2b. Fetch Live US Stocks Prices (NVDA, AAPL, MSFT, etc.) via Stooq proxy
+                    // 2b. Fetch Live US Stocks Prices (NVDA, AAPL, MSFT, etc.) with multi-source fallback
                     await syncUsStocksLive(marketWatchlistData.stocks);
 
                     renderMarketWatchlist();
@@ -821,55 +821,80 @@
         async function syncUsStocksLive(stocksList) {
             if (!Array.isArray(stocksList) || stocksList.length === 0) return;
 
-            const parseStooqCsv = (csvText) => {
-                const map = {};
-                const lines = String(csvText || '').trim().split(/\r?\n/);
-                for (let i = 1; i < lines.length; i++) {
-                    const cols = lines[i].split(',');
-                    if (cols.length < 7) continue;
-                    const rawSymbol = cols[0].trim().toUpperCase().replace(/\.US$/, '');
-                    const openVal = parseFloat(cols[3]);
-                    const closeVal = parseFloat(cols[6]);
-                    if (!rawSymbol || Number.isNaN(closeVal) || closeVal <= 0) continue;
-                    const pctChange = (!Number.isNaN(openVal) && openVal > 0)
-                        ? ((closeVal - openVal) / openVal) * 100
-                        : null;
-                    map[rawSymbol] = { price: closeVal, change: pctChange };
+            const fetchViaProxies = async (targetUrl) => {
+                const proxies = [
+                    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+                    `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
+                    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+                ];
+                for (const proxyUrl of proxies) {
+                    try {
+                        const res = await fetch(proxyUrl);
+                        if (!res.ok) continue;
+                        const text = await res.text();
+                        if (text && text.trim().length > 0) return text;
+                    } catch (_) {
+                        // Try next proxy endpoint
+                    }
                 }
-                return map;
+                return null;
             };
 
+            const applyQuoteToList = (symbol, priceVal, changeVal) => {
+                const target = stocksList.find(s => s.symbol.toUpperCase() === symbol.toUpperCase());
+                if (!target || typeof priceVal !== 'number' || Number.isNaN(priceVal) || priceVal <= 0) return false;
+                target.price = priceVal >= 100
+                    ? `$${priceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                    : `$${priceVal.toFixed(2)}`;
+                if (typeof changeVal === 'number' && !Number.isNaN(changeVal)) {
+                    target.change = Number(changeVal.toFixed(2));
+                }
+                return true;
+            };
+
+            // Source A: Yahoo Finance v8 chart per symbol (via CORS proxy)
+            let updatedCount = 0;
+            await Promise.all(stocksList.map(async (item) => {
+                const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?interval=1d&range=2d`;
+                const rawJson = await fetchViaProxies(yUrl);
+                if (!rawJson) return;
+                try {
+                    const parsed = JSON.parse(rawJson);
+                    const meta = parsed?.chart?.result?.[0]?.meta;
+                    const priceVal = Number(meta?.regularMarketPrice);
+                    const prevClose = Number(meta?.chartPreviousClose ?? meta?.previousClose);
+                    let pctChange = null;
+                    if (!Number.isNaN(priceVal) && priceVal > 0 && !Number.isNaN(prevClose) && prevClose > 0) {
+                        pctChange = ((priceVal - prevClose) / prevClose) * 100;
+                    }
+                    if (applyQuoteToList(item.symbol, priceVal, pctChange)) {
+                        updatedCount++;
+                    }
+                } catch (_) {
+                    // Ignore malformed response for individual symbol
+                }
+            }));
+
+            if (updatedCount > 0) return;
+
+            // Source B: Stooq CSV fallback (via CORS proxy)
             const symbolsParam = stocksList.map(s => `${s.symbol.toLowerCase()}.us`).join('+');
             const stooqDirectUrl = `https://stooq.com/q/l/?s=${symbolsParam}&f=sd2t2ohlcv&h&e=csv`;
-            const proxyEndpoints = [
-                `https://api.allorigins.win/raw?url=${encodeURIComponent(stooqDirectUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(stooqDirectUrl)}`
-            ];
+            const csvText = await fetchViaProxies(stooqDirectUrl);
+            if (!csvText) return;
 
-            for (const endpoint of proxyEndpoints) {
-                try {
-                    const res = await fetch(endpoint);
-                    if (!res.ok) continue;
-                    const csv = await res.text();
-                    const quotes = parseStooqCsv(csv);
-                    const matchedCount = Object.keys(quotes).length;
-                    if (matchedCount > 0) {
-                        stocksList.forEach(item => {
-                            const q = quotes[item.symbol.toUpperCase()];
-                            if (q && typeof q.price === 'number') {
-                                item.price = q.price >= 100
-                                    ? `$${q.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                                    : `$${q.price.toFixed(2)}`;
-                                if (typeof q.change === 'number' && !Number.isNaN(q.change)) {
-                                    item.change = Number(q.change.toFixed(2));
-                                }
-                            }
-                        });
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('US stock feed endpoint skipped:', err.message);
-                }
+            const lines = String(csvText).trim().split(/\r?\n/);
+            for (let i = 1; i < lines.length; i++) {
+                const cols = lines[i].split(',');
+                if (cols.length < 7) continue;
+                const rawSymbol = cols[0].trim().toUpperCase().replace(/\.US$/, '');
+                const openVal = parseFloat(cols[3]);
+                const closeVal = parseFloat(cols[6]);
+                if (!rawSymbol || Number.isNaN(closeVal) || closeVal <= 0) continue;
+                const pctChange = (!Number.isNaN(openVal) && openVal > 0)
+                    ? ((closeVal - openVal) / openVal) * 100
+                    : null;
+                applyQuoteToList(rawSymbol, closeVal, pctChange);
             }
         }
 
