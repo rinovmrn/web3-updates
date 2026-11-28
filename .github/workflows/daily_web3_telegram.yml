@@ -1,33 +1,31 @@
 {
-name: "Daily Web3 Updates to Telegram",
-on: {
-schedule: [
-{ cron: "0 3 * * *" },
-{ cron: "0 13 * * *" }
-],
-workflow_dispatch: {
-inputs: {
-session: {
-description: "Session label (e.g. Morning Brief / Evening Recap)",
-required: false,
-default: "Manual Run"
-}
-}
-}
-},
-jobs: {
-send-update: {
-runs-on: "ubuntu-latest",
-env: {
-TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}",
-TELEGRAM_CHAT_ID: "${{ secrets.TELEGRAM_CHAT_ID }}",
-RUN_SESSION: "${{ inputs.session }}"
-},
-steps: [
-{ uses: "actions/checkout@v6" },
-{ uses: "actions/setup-node@v6" },
-{ run: "node scripts/send_daily_update.js" }
-]
-}
-}
+  name: "Daily Web3 Updates to Telegram",
+  on: {
+    schedule: [
+      { cron: "0 3 * * *" },
+      { cron: "0 13 * * *" }
+    ],
+    workflow_dispatch: {}
+  },
+  permissions: {
+    contents: "write"
+  },
+  jobs: {
+    send-update: {
+      "runs-on": "ubuntu-latest",
+      env: {
+        TELEGRAM_BOT_TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}",
+        TELEGRAM_CHAT_ID: "${{ secrets.TELEGRAM_CHAT_ID }}"
+      },
+      steps: [
+        { uses: "actions/checkout@v6" },
+        { uses: "actions/setup-node@v6" },
+        { run: "node scripts/send_daily_update.js" },
+        {
+          name: "Sync public feed JSON",
+          run: "git config user.name 'github-actions[bot]' && git config user.email 'github-actions[bot]@users.noreply.github.com' && git add data/daily_feed.json && (git diff --cached --quiet || (git commit -m 'chore: sync daily_feed.json [skip ci]' && git push))"
+        }
+      ]
+    }
+  }
 }

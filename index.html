@@ -544,9 +544,68 @@
             lucide.createIcons();
             updateDateHeader();
             renderPublicSectors();
+            loadSyncedDailyFeed();
             renderMarketWatchlist();
             syncLiveMarketData(true);
         };
+
+        async function loadSyncedDailyFeed() {
+    try {
+        const res = await fetch(`data/daily_feed.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const payload = await res.json();
+
+        // Update 4 sektor utama jika elemennya tersedia di halaman
+        if (payload?.sectors) {
+            const mapSectors = {
+                'feed-market': payload.sectors.market,
+                'feed-security': payload.sectors.security,
+                'feed-ai': payload.sectors.ai,
+                'feed-general': payload.sectors.general
+            };
+
+            Object.entries(mapSectors).forEach(([elId, items]) => {
+                const ul = document.getElementById(elId);
+                if (ul && Array.isArray(items) && items.length > 0) {
+                    ul.innerHTML = items.map((text, idx) => `
+                        <li class="flex items-start gap-2.5">
+                            <span class="mt-0.5 w-5 h-5 rounded-md bg-amber-500/15 text-amber-800 dark:text-[#E58E26] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <span>${String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+                        </li>
+                    `).join('');
+                }
+            });
+        }
+
+        // Update 4 pilar Airdrop & Campaign jika elemennya tersedia
+        const airdropGrid = document.getElementById('feed-airdrop-grid');
+        if (airdropGrid && Array.isArray(payload?.airdropPillars) && payload.airdropPillars.length > 0) {
+            airdropGrid.innerHTML = payload.airdropPillars.map(item => `
+                <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#16120F] border border-amber-900/15 dark:border-amber-500/20 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">${String(item.pillar).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${item.badgeColor || 'bg-amber-500/20 text-amber-800 dark:text-[#E58E26]'}">${String(item.badge).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>
+                    </div>
+                    <p class="text-xs sm:text-[13px] text-slate-700 dark:text-amber-50/85 leading-relaxed">${String(item.text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+                </div>
+            `).join('');
+        }
+
+        // Update label waktu sinkronisasi terakhir
+        const feedTimeEl = document.getElementById('feed-updated-time');
+        if (feedTimeEl && payload?.updatedAt) {
+            const syncDate = new Date(payload.updatedAt).toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            feedTimeEl.textContent = `Auto-synced: ${syncDate}${payload.session ? ' • ' + payload.session : ''}`;
+        }
+    } catch (err) {
+        console.warn('Menggunakan snapshot default:', err);
+    }
+}
 
         function updateDateHeader() {
             const now = new Date();

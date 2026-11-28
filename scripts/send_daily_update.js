@@ -4,6 +4,7 @@ const path = require('path');
 const BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
 const CHAT_ID = (process.env.TELEGRAM_CHAT_ID || '').trim();
 const SEEN_FILE = path.join(__dirname, '.seen_headlines.json');
+const FEED_OUTPUT_FILE = path.join(__dirname, '..', 'data', 'daily_feed.json');
 
 if (!BOT_TOKEN || !CHAT_ID) {
   console.error('ERROR: TELEGRAM_BOT_TOKEN atau TELEGRAM_CHAT_ID kosong!');
@@ -155,6 +156,27 @@ async function fetchSectorHeadlines(feeds, keywords = [], fallbackItems = [], se
     .join('\n');
 }
 
+async function fetchSectorHeadlinesArray(feeds, keywords = [], fallbackItems = [], seenSet = new Set(), newlySeen = [], maxItems = 3) {
+  const formatted = await fetchSectorHeadlines(feeds, keywords, fallbackItems, seenSet, newlySeen, maxItems);
+  return formatted
+    .split('\n')
+    .map((line) => line.replace(/^\d+\.\s*/, '').trim())
+    .filter(Boolean);
+}
+
+function saveDailyFeedSnapshot(payload) {
+  try {
+    const dir = path.dirname(FEED_OUTPUT_FILE);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    fs.writeFileSync(FEED_OUTPUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
+    console.log('Saved public dashboard feed snapshot to data/daily_feed.json');
+  } catch (err) {
+    console.warn('Could not write data/daily_feed.json:', err.message);
+  }
+}
+
 function formatLine(symbol, info) {
   const priceStr = info.price >= 100
     ? `$${info.price.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
@@ -207,15 +229,14 @@ async function main() {
     'https://www.coindesk.com/arc/outboundfeeds/rss/',
     'https://cointelegraph.com/rss',
     'https://decrypt.co/feed',
-    'https://thedefiant.io/feed',
-    'https://www.dlnews.com/arc/outboundfeeds/rss/'
+    'https://blockworks.co/feed'
   ];
 
-  const [prices, tvlData, sentiment, marketNews, securityNews, aiNews, generalNews] = await Promise.all([
+  const [prices, tvlData, sentiment, marketItems, securityItems, aiItems, generalItems] = await Promise.all([
     fetchCryptoPrices(),
     fetchLiveTvlMetrics(),
     fetchFearAndGreed(),
-    fetchSectorHeadlines(
+    fetchSectorHeadlinesArray(
       feeds,
       ['bitcoin', 'ethereum', 'solana', 'tvl', 'etf', 'market', 'rwa', 'inflow', 'treasury'],
       [
@@ -226,7 +247,7 @@ async function main() {
       seenSet,
       newlySeen
     ),
-    fetchSectorHeadlines(
+    fetchSectorHeadlinesArray(
       feeds,
       ['hack', 'exploit', 'phishing', 'security', 'scam', 'vulnerability', 'drain', 'breach', 'audit', 'drainer'],
       [
@@ -237,7 +258,7 @@ async function main() {
       seenSet,
       newlySeen
     ),
-    fetchSectorHeadlines(
+    fetchSectorHeadlinesArray(
       feeds,
       ['ai', 'agent', 'depin', 'compute', 'gpu', 'bittensor', 'render', 'fetch', 'model', 'inference'],
       [
@@ -248,7 +269,7 @@ async function main() {
       seenSet,
       newlySeen
     ),
-    fetchSectorHeadlines(
+    fetchSectorHeadlinesArray(
       feeds,
       ['sec', 'regulation', 'stablecoin', 'layer 2', 'l2', 'adoption', 'bank', 'policy', 'wallet', 'mica'],
       [
@@ -261,12 +282,56 @@ async function main() {
     )
   ]);
 
+  const marketNews = marketItems.map((item, idx) => `${idx + 1}. ${item}`).join('\n');
+  const securityNews = securityItems.map((item, idx) => `${idx + 1}. ${item}`).join('\n');
+  const aiNews = aiItems.map((item, idx) => `${idx + 1}. ${item}`).join('\n');
+  const generalNews = generalItems.map((item, idx) => `${idx + 1}. ${item}`).join('\n');
+
+  const airdropPillars = [
+    {
+      pillar: 'Ambassador Program',
+      badge: 'Community & Growth',
+      badgeColor: 'bg-sky-500/15 text-sky-700 dark:text-sky-400',
+      text: 'Active regional & content ambassador tracks open across emerging L1/L2 and DePIN ecosystems with monthly token stipends and ecosystem roles.'
+    },
+    {
+      pillar: 'Upcoming Airdrop (Existing Projects)',
+      badge: 'Mainnet & Points',
+      badgeColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+      text: 'Variational (VAR) perpetual trading activity, Tzero ($T0) 11% mission supply allocation, and live mainnet points programs from established protocols.'
+    },
+    {
+      pillar: 'Testnet Program',
+      badge: 'Zero-Capital / Faucet',
+      badgeColor: 'bg-violet-500/15 text-violet-700 dark:text-violet-400',
+      text: 'Flop Labs / Network incentivized testnet interactions, cross-chain bridge stress tests, and early validator/node feedback quests.'
+    },
+    {
+      pillar: 'Creator Campaign',
+      badge: 'InfoFi & SocialFi',
+      badgeColor: 'bg-amber-500/20 text-amber-800 dark:text-[#E58E26]',
+      text: 'Kaito Katalyst (80% pool for creators by attention/output), ChainGPT Buzz quests, & Wanted Network (WNTD) 22% creator mission pool.'
+    }
+  ];
+
   const airdropCampaignPoints = [
     '• Ambassador: Active regional & content ambassador tracks open across emerging L1/L2 & DePIN ecosystems.',
     '• Upcoming Airdrop (Existing Projects): Variational (VAR) mainnet trading radar & Tzero ($T0) 11% mission supply allocation.',
     '• Testnet Program: Flop Labs / Network incentivized testnet interactions & early validator/bridge quests.',
     '• Creator Campaign: Kaito Katalyst (80% creator pool), ChainGPT Buzz quests, & Wanted Network (WNTD) 22% creator missions.'
   ].join('\n');
+
+  saveDailyFeedSnapshot({
+    updatedAt: new Date().toISOString(),
+    session: sessionLabel,
+    sectors: {
+      market: marketItems,
+      security: securityItems,
+      ai: aiItems,
+      general: generalItems
+    },
+    airdropPillars
+  });
 
   const threadPosts = [
     [

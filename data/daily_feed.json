@@ -1,0 +1,52 @@
+{
+     "updatedAt": "2026-11-29T03:00:00.000Z",
+     "session": "Morning Brief (10:00 WIB)",
+     "sectors": {
+       "market": [
+         "Total Crypto DeFi TVL holds steady above $118B while Tokenized RWA TVL expands past $18.6B led by on-chain US Treasuries.",
+         "Traders are closely monitoring BTC, ETH, and SOL liquidity zones alongside US crypto-linked equities ($COIN, $MSTR).",
+         "Spot ETF inflows and derivatives funding rates remain the primary indicators for short-term momentum."
+       ],
+       "security": [
+         "Phishing domains spoofing official staking and airdrop claim portals continue circulating across social feeds.",
+         "Security researchers urge users to revoke unlimited token approvals on legacy router contracts regularly.",
+         "Address poisoning attacks continue targeting high-value stablecoin transfers—verify full start and end characters."
+       ],
+       "ai": [
+         "Autonomous on-chain AI agents are expanding into automated liquidity routing and real-time risk alerts.",
+         "Decentralized compute and DePIN networks continue scaling distributed GPU inference capacity for Web3 builders.",
+         "Verifiable AI proof systems gain traction as protocols seek cryptographic validation for model outputs."
+       ],
+       "general": [
+         "Stablecoin settlement volume and cross-border payment rails across Layer 1 and Layer 2 ecosystems continue growing.",
+         "Clearer regulatory frameworks across major financial hubs are supporting institutional custody participation.",
+         "Smart wallet UX and account abstraction continue lowering onboarding friction for mainstream Web3 users."
+       ]
+     },
+     "airdropPillars": [
+       {
+         "pillar": "Ambassador Program",
+         "badge": "Community & Growth",
+         "badgeColor": "bg-sky-500/15 text-sky-700 dark:text-sky-400",
+         "text": "Active regional & content ambassador tracks open across emerging L1/L2 and DePIN ecosystems with monthly token stipends and ecosystem roles."
+       },
+       {
+         "pillar": "Upcoming Airdrop (Existing Projects)",
+         "badge": "Mainnet & Points",
+         "badgeColor": "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+         "text": "Variational (VAR) perpetual trading activity, Tzero ($T0) 11% mission supply allocation, and live mainnet points programs from established protocols."
+       },
+       {
+         "pillar": "Testnet Program",
+         "badge": "Zero-Capital / Faucet",
+         "badgeColor": "bg-violet-500/15 text-violet-700 dark:text-violet-400",
+         "text": "Flop Labs / Network incentivized testnet interactions, cross-chain bridge stress tests, and early validator/node feedback quests."
+       },
+       {
+         "pillar": "Creator Campaign",
+         "badge": "InfoFi & SocialFi",
+         "badgeColor": "bg-amber-500/20 text-amber-800 dark:text-[#E58E26]",
+         "text": "Kaito Katalyst (80% pool for creators by attention/output), ChainGPT Buzz quests, & Wanted Network (WNTD) 22% creator mission pool."
+       }
+     ]
+   }
