@@ -583,6 +583,7 @@
                     const feedTimeEl = document.getElementById('feed-updated-time');
                     if (feedTimeEl) {
                         feedTimeEl.textContent = `Auto-synced: ${formattedSync}${payload.session ? ' • ' + payload.session : ''}`;
+                        feedTimeEl.dataset.autoSynced = 'true';
                     }
                 }
             } catch (err) {
@@ -720,7 +721,7 @@
                 }
 
                 // 2. Fetch Live CoinGecko Prices (Crypto & RWA)
-                const ids = 'bitcoin,ethereum,solana,binancecoin,ripple,dogecoin,cardano,avalanche-2,chainlink,sui,stellar,tether-gold,ondo-us-dollar-yield,quant,pax-gold,ondo-finance,algorand';
+                const ids = 'bitcoin,ethereum,solana,binancecoin,ripple,dogecoin,cardano,avalanche-2,chainlink,sui,stellar,tether-gold,ondo-us-dollar-yield,quant,pax-gold,ondo-finance,algorand,centrifuge,realio-network';
                 const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
                 if (res.ok) {
                     const data = await res.json();
@@ -789,7 +790,9 @@
                 if (statusEl) statusEl.textContent = cryptoSynced ? `Live API (${timeLabel})` : `Snapshot (${timeLabel})`;
                 if (tvlBadge) tvlBadge.textContent = tvlSynced ? `Live TVL (${timeLabel})` : `Updated (${timeLabel})`;
                 const feedTimeEl = document.getElementById('feed-updated-time');
-                if (feedTimeEl) feedTimeEl.textContent = `Last synced at ${timeLabel}`;
+                if (feedTimeEl && !feedTimeEl.dataset.autoSynced) {
+                    feedTimeEl.textContent = `Last synced at ${timeLabel}`;
+                }
 
                 if (!isSilent) showToast('Live market & TVL data refreshed!');
             } catch (err) {
