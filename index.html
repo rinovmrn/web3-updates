@@ -495,14 +495,34 @@
                 </article>
             </div>
 
-            <!-- Sector 5: Full-Width Featured Airdrop Hunter & Campaign Opportunities (4 Pillars) -->
+            <!-- Sector 5: Full-Width Featured Potential Airdrop Program (4 Pillars) -->
             <article class="p-5 rounded-2xl bg-[#FFFDF9]/95 dark:bg-[#221C18]/90 backdrop-blur-md border border-amber-950/15 dark:border-amber-500/20 shadow-sm space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex items-center gap-2 text-amber-800 dark:text-[#E58E26]">
                         <i data-lucide="gift" class="w-4 h-4"></i>
-                        <h3 class="text-sm sm:text-base font-bold">5. Airdrop Hunter & Campaign Opportunities</h3>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold">5. Potential Airdrop Program</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-amber-200/60">Verified active pre-TGE & retroactive opportunities curated from <a href="https://airdrops.io/speculative/" target="_blank" rel="noopener noreferrer" class="underline hover:text-orange-500">airdrops.io</a></p>
+                        </div>
                     </div>
-                    <span class="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-[#E58E26]">4 Core Tracks</span>
+
+                    <div class="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-amber-100/70 dark:bg-[#16120F] border border-amber-900/10 dark:border-amber-500/20">
+                        <button onclick="filterAirdropTrack('all')" id="airdrop-tab-all" class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#E58E26] text-slate-950 shadow-sm transition">
+                            All Tracks
+                        </button>
+                        <button onclick="filterAirdropTrack('ambassador')" id="airdrop-tab-ambassador" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg text-slate-700 dark:text-amber-200/70 hover:text-slate-950 dark:hover:text-white transition">
+                            Waitlist & Early Access
+                        </button>
+                        <button onclick="filterAirdropTrack('airdrop')" id="airdrop-tab-airdrop" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg text-slate-700 dark:text-amber-200/70 hover:text-slate-950 dark:hover:text-white transition">
+                            Points & DeFi
+                        </button>
+                        <button onclick="filterAirdropTrack('testnet')" id="airdrop-tab-testnet" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg text-slate-700 dark:text-amber-200/70 hover:text-slate-950 dark:hover:text-white transition">
+                            Testnet
+                        </button>
+                        <button onclick="filterAirdropTrack('creator')" id="airdrop-tab-creator" class="px-2.5 py-1 text-[11px] font-semibold rounded-lg text-slate-700 dark:text-amber-200/70 hover:text-slate-950 dark:hover:text-white transition">
+                            Social & Missions
+                        </button>
+                    </div>
                 </div>
                 <div id="feed-airdrop-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
             </article>
@@ -537,6 +557,7 @@
 
     <script>
         let activeMarketTab = 'crypto';
+        let activeAirdropTrack = 'all';
 
         let livePrices = {
             btc: { price: 94250, change: 2.45 },
@@ -546,49 +567,46 @@
 
         let tvlMetrics = {
             cryptoTvl: '$118.42B',
-            cryptoTvlChange: 1.94,
             rwaTvl: '$18.65B',
-            rwaTvlChange: 3.40,
-            stocksCap: '$58.90T',
-            stocksCapChange: 1.12
+            stocksCap: '$58.90T'
         };
 
-        let marketWatchlistData = {
+        const marketWatchlistData = {
             crypto: [
-                { rank: 1, symbol: 'BTC', name: 'Bitcoin', price: '$94,250', change: 2.45, tag: 'Store of Value', icon: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
-                { rank: 2, symbol: 'ETH', name: 'Ethereum', price: '$3,340', change: 1.82, tag: 'Smart Contract L1', icon: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+                { rank: 1, symbol: 'BTC', name: 'Bitcoin', price: '$94,250', change: 2.45, tag: 'Layer 1 / Store of Value', icon: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+                { rank: 2, symbol: 'ETH', name: 'Ethereum', price: '$3,340', change: 1.82, tag: 'Smart Contracts L1', icon: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
                 { rank: 3, symbol: 'SOL', name: 'Solana', price: '$212.40', change: -0.64, tag: 'High-Throughput L1', icon: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
-                { rank: 4, symbol: 'BNB', name: 'BNB', price: '$645', change: 1.15, tag: 'Exchange Ecosystem', icon: 'https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png' },
-                { rank: 5, symbol: 'XRP', name: 'XRP', price: '$1.48', change: 4.12, tag: 'Cross-Border Settlement', icon: 'https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png' },
-                { rank: 6, symbol: 'DOGE', name: 'Dogecoin', price: '$0.38', change: -1.20, tag: 'Meme / Payments', icon: 'https://assets.coingecko.com/coins/images/5/small/dogecoin.png' },
-                { rank: 7, symbol: 'ADA', name: 'Cardano', price: '$0.92', change: 2.05, tag: 'PoS Layer 1', icon: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
-                { rank: 8, symbol: 'AVAX', name: 'Avalanche', price: '$42.80', change: 0.94, tag: 'Subnets / L1', icon: 'https://assets.coingecko.com/coins/images/12559/small/Avalanche_Circle_RedWhite_Trans.png' },
-                { rank: 9, symbol: 'LINK', name: 'Chainlink', price: '$21.60', change: 3.30, tag: 'Oracle & CCIP', icon: 'https://assets.coingecko.com/coins/images/877/small/chainlink-new-logo.png' },
-                { rank: 10, symbol: 'SUI', name: 'Sui', price: '$3.85', change: 5.18, tag: 'Move L1', icon: 'https://assets.coingecko.com/coins/images/26375/small/sui-ocean-square.png' }
+                { rank: 4, symbol: 'BNB', name: 'BNB Chain', price: '$652.10', change: 0.95, tag: 'Exchange / L1', icon: 'https://assets.coingecko.com/coins/images/825/small/bnb-icon2_2x.png' },
+                { rank: 5, symbol: 'XRP', name: 'Ripple', price: '$1.48', change: 4.12, tag: 'Payments / Settlement', icon: 'https://assets.coingecko.com/coins/images/44/small/xrp-symbol-white-128.png' },
+                { rank: 6, symbol: 'DOGE', name: 'Dogecoin', price: '$0.38', change: 3.15, tag: 'Meme / Community', icon: 'https://assets.coingecko.com/coins/images/5/small/dogecoin.png' },
+                { rank: 7, symbol: 'ADA', name: 'Cardano', price: '$0.89', change: 1.40, tag: 'Smart Contracts L1', icon: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+                { rank: 8, symbol: 'AVAX', name: 'Avalanche', price: '$38.60', change: -1.10, tag: 'Subnets / DeFi', icon: 'https://assets.coingecko.com/coins/images/12559/small/Avalanche_Circle_RedWhite_Trans.png' },
+                { rank: 9, symbol: 'LINK', name: 'Chainlink', price: '$18.90', change: 2.85, tag: 'Oracles / CCIP', icon: 'https://assets.coingecko.com/coins/images/877/small/chainlink-new-logo.png' },
+                { rank: 10, symbol: 'SUI', name: 'Sui Network', price: '$3.52', change: 5.20, tag: 'Move L1', icon: 'https://assets.coingecko.com/coins/images/26375/small/sui_asset.jpeg' }
             ],
             rwa: [
-                { rank: 1, symbol: 'LINK', name: 'Chainlink', price: '$21.60', change: 3.30, tag: 'RWA Data & Cross-Chain', icon: 'https://assets.coingecko.com/coins/images/877/small/chainlink-new-logo.png' },
-                { rank: 2, symbol: 'XLM', name: 'Stellar', price: '$0.44', change: 2.75, tag: 'Tokenized Assets & Payments', icon: 'https://assets.coingecko.com/coins/images/100/small/Stellar_symbol_black_RGB.png' },
-                { rank: 3, symbol: 'XAUT', name: 'Tether Gold', price: '$2,715', change: 0.45, tag: 'Tokenized Gold', icon: 'https://assets.coingecko.com/coins/images/10481/small/tether-gold.png' },
-                { rank: 4, symbol: 'USDY', name: 'Ondo US Dollar Yield', price: '$1.08', change: 0.02, tag: 'US Treasury Yield', icon: 'https://assets.coingecko.com/coins/images/33555/small/usdy.png' },
-                { rank: 5, symbol: 'QNT', name: 'Quant', price: '$118.50', change: 1.40, tag: 'Institutional Interoperability', icon: 'https://assets.coingecko.com/coins/images/3370/small/5ZOu7brX_400x400.jpg' },
-                { rank: 6, symbol: 'PAXG', name: 'PAX Gold', price: '$2,712', change: 0.41, tag: 'Physical Gold RWA', icon: 'https://assets.coingecko.com/coins/images/9519/small/paxg.PNG' },
-                { rank: 7, symbol: 'ONDO', name: 'Ondo Finance', price: '$1.42', change: 4.65, tag: 'Tokenized Treasuries', icon: 'https://assets.coingecko.com/coins/images/26580/small/ONDO.png' },
-                { rank: 8, symbol: 'ALGO', name: 'Algorand', price: '$0.31', change: 1.88, tag: 'Asset Tokenization', icon: 'https://assets.coingecko.com/coins/images/4380/small/download.png' },
-                { rank: 9, symbol: 'CFG', name: 'Centrifuge', price: '$0.54', change: -0.85, tag: 'On-Chain Credit', icon: 'https://assets.coingecko.com/coins/images/17976/small/centrifuge.png' },
-                { rank: 10, symbol: 'RIO', name: 'Realio Network', price: '$1.15', change: 2.10, tag: 'Real Estate & Funds', icon: 'https://assets.coingecko.com/coins/images/26937/small/realio.png' }
+                { rank: 1, symbol: 'LINK', name: 'Chainlink (CCIP)', price: '$18.90', change: 2.85, tag: 'RWA Oracle & Cross-Chain', icon: 'https://assets.coingecko.com/coins/images/877/small/chainlink-new-logo.png' },
+                { rank: 2, symbol: 'XLM', name: 'Stellar', price: '$0.44', change: 3.60, tag: 'Tokenized Treasuries & FX', icon: 'https://assets.coingecko.com/coins/images/100/small/Stellar_symbol_black_RGB.png' },
+                { rank: 3, symbol: 'ONDO', name: 'Ondo Finance', price: '$1.32', change: 4.80, tag: 'Tokenized US Treasuries', icon: 'https://assets.coingecko.com/coins/images/26580/small/ONDO.png' },
+                { rank: 4, symbol: 'USDY', name: 'Ondo US Dollar Yield', price: '$1.06', change: 0.04, tag: 'Yield-Bearing Treasury', icon: 'https://assets.coingecko.com/coins/images/31700/small/usdy_%281%29.png' },
+                { rank: 5, symbol: 'PAXG', name: 'PAX Gold', price: '$2,665', change: 0.45, tag: 'Tokenized Physical Gold', icon: 'https://assets.coingecko.com/coins/images/9519/small/paxg.PNG' },
+                { rank: 6, symbol: 'XAUT', name: 'Tether Gold', price: '$2,662', change: 0.41, tag: 'Tokenized Physical Gold', icon: 'https://assets.coingecko.com/coins/images/10481/small/Tether_Gold.png' },
+                { rank: 7, symbol: 'QNT', name: 'Quant Network', price: '$98.40', change: 1.90, tag: 'Enterprise Interoperability', icon: 'https://assets.coingecko.com/coins/images/3370/small/5ZOu7brX_400x400.jpg' },
+                { rank: 8, symbol: 'ALGO', name: 'Algorand', price: '$0.31', change: 2.15, tag: 'Institutional RWA Rails', icon: 'https://assets.coingecko.com/coins/images/4380/small/download.png' },
+                { rank: 9, symbol: 'CFG', name: 'Centrifuge', price: '$0.42', change: 1.75, tag: 'On-Chain Private Credit', icon: 'https://assets.coingecko.com/coins/images/15380/small/centrifuge.PNG' },
+                { rank: 10, symbol: 'RIO', name: 'Realio Network', price: '$1.14', change: 3.10, tag: 'Real Estate & Securities', icon: 'https://assets.coingecko.com/coins/images/12702/small/realio.png' }
             ],
             stocks: [
-                { rank: 1, symbol: 'NVDA', name: 'NVIDIA Corp.', price: '$142.80', change: 2.90, tag: 'AI & Data Center', icon: 'https://placehold.co/28x28/76B900/FFFFFF?text=NV' },
-                { rank: 2, symbol: 'AAPL', name: 'Apple Inc.', price: '$234.50', change: 0.75, tag: 'Consumer Tech', icon: 'https://placehold.co/28x28/111827/FFFFFF?text=AP' },
-                { rank: 3, symbol: 'MSFT', name: 'Microsoft Corp.', price: '$428.10', change: 1.12, tag: 'Cloud & Enterprise AI', icon: 'https://placehold.co/28x28/00A4EF/FFFFFF?text=MS' },
-                { rank: 4, symbol: 'AMZN', name: 'Amazon.com', price: '$208.40', change: 1.48, tag: 'Cloud & Commerce', icon: 'https://placehold.co/28x28/FF9900/111111?text=AM' },
-                { rank: 5, symbol: 'GOOGL', name: 'Alphabet Inc.', price: '$178.90', change: 0.64, tag: 'Search & AI', icon: 'https://placehold.co/28x28/4285F4/FFFFFF?text=GO' },
-                { rank: 6, symbol: 'META', name: 'Meta Platforms', price: '$586.20', change: 1.95, tag: 'Social & Open AI', icon: 'https://placehold.co/28x28/0668E1/FFFFFF?text=ME' },
-                { rank: 7, symbol: 'TSLA', name: 'Tesla Inc.', price: '$348.70', change: -1.35, tag: 'EV & Robotics', icon: 'https://placehold.co/28x28/E82127/FFFFFF?text=TS' },
-                { rank: 8, symbol: 'COIN', name: 'Coinbase Global', price: '$278.30', change: 3.45, tag: 'Crypto Exchange Equity', icon: 'https://placehold.co/28x28/0052FF/FFFFFF?text=CB' },
-                { rank: 9, symbol: 'MSTR', name: 'Strategy Inc.', price: '$392.00', change: 4.20, tag: 'BTC Treasury Proxy', icon: 'https://placehold.co/28x28/D97706/FFFFFF?text=MS' },
-                { rank: 10, symbol: 'HOOD', name: 'Robinhood Markets', price: '$36.40', change: 2.15, tag: 'Retail Trading & Crypto', icon: 'https://placehold.co/28x28/00C805/111111?text=RH' }
+                { rank: 1, symbol: 'NVDA', name: 'NVIDIA Corp.', price: '$149.20', change: 2.15, tag: 'AI Semiconductors', icon: 'https://placehold.co/28x28/76B900/FFFFFF?text=NV' },
+                { rank: 2, symbol: 'AAPL', name: 'Apple Inc.', price: '$229.80', change: 0.65, tag: 'Big Tech / Consumer', icon: 'https://placehold.co/28x28/1E293B/FFFFFF?text=AA' },
+                { rank: 3, symbol: 'MSFT', name: 'Microsoft Corp.', price: '$424.50', change: 0.88, tag: 'Cloud & Enterprise AI', icon: 'https://placehold.co/28x28/0284C7/FFFFFF?text=MS' },
+                { rank: 4, symbol: 'AMZN', name: 'Amazon.com Inc.', price: '$207.90', change: 1.42, tag: 'Cloud AWS & Commerce', icon: 'https://placehold.co/28x28/F59E0B/111111?text=AM' },
+                { rank: 5, symbol: 'GOOGL', name: 'Alphabet Inc.', price: '$176.40', change: 0.92, tag: 'AI & Digital Search', icon: 'https://placehold.co/28x28/DC2626/FFFFFF?text=GO' },
+                { rank: 6, symbol: 'META', name: 'Meta Platforms', price: '$578.30', change: 1.75, tag: 'Social & Open AI', icon: 'https://placehold.co/28x28/2563EB/FFFFFF?text=ME' },
+                { rank: 7, symbol: 'TSLA', name: 'Tesla Inc.', price: '$342.10', change: 3.10, tag: 'EV, Robotics & Energy', icon: 'https://placehold.co/28x28/E11D48/FFFFFF?text=TS' },
+                { rank: 8, symbol: 'MSTR', name: 'Strategy (MicroStrategy)', price: '$388.40', change: 4.65, tag: 'Bitcoin Treasury Equity', icon: 'https://placehold.co/28x28/EA580C/FFFFFF?text=MS' },
+                { rank: 9, symbol: 'COIN', name: 'Coinbase Global', price: '$294.60', change: 3.80, tag: 'Crypto Exchange & Custody', icon: 'https://placehold.co/28x28/1D4ED8/FFFFFF?text=CO' },
+                { rank: 10, symbol: 'HOOD', name: 'Robinhood Markets', price: '$36.85', change: 2.95, tag: 'Retail Crypto & Equities', icon: 'https://placehold.co/28x28/16A34A/FFFFFF?text=HO' }
             ]
         };
 
@@ -615,285 +633,171 @@
             ],
             airdropPillars: [
                 {
-                    pillar: "Ambassador Program",
-                    badge: "Community & Growth",
-                    badgeColor: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
-                    text: "Active regional & content ambassador tracks open across emerging L1/L2 and DePIN ecosystems with monthly token stipends and ecosystem roles."
+                    track: 'ambassador',
+                    pillar: '1. New Waitlist & Whitelist ($0)',
+                    badge: 'Latest • airdrops.io',
+                    badgeColor: 'bg-sky-500/15 text-sky-700 dark:text-sky-400',
+                    summary: 'Zero-capital early waitlists & whitelist applications newly listed on airdrops.io.',
+                    projects: [
+                        { name: 'Supertake • Join Waitlist & Create Takes', status: 'New • 112° Hot', xUrl: 'https://airdrops.io/supertake/', portalUrl: 'https://airdrops.io/speculative/' },
+                        { name: 'Null • Submit Email & Join Waitlist', status: 'New • $0 Cost', xUrl: 'https://airdrops.io/null/', portalUrl: 'https://airdrops.io/speculative/' },
+                        { name: 'Alloco & MMIX • Whitelist & Points', status: 'New • $0 Cost', xUrl: 'https://airdrops.io/alloco/', portalUrl: 'https://airdrops.io/mmix/' }
+                    ]
                 },
                 {
-                    pillar: "Upcoming Airdrop (Existing Projects)",
-                    badge: "Mainnet & Points",
-                    badgeColor: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
-                    text: "Variational (VAR) perpetual trading activity, Tzero ($T0) 11% mission supply allocation, and live mainnet points programs from established protocols."
+                    track: 'airdrop',
+                    pillar: '2. Potential Retroactive DeFi & Points',
+                    badge: 'Ongoing • Pre-TGE',
+                    badgeColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
+                    summary: 'Speculative pre-TGE DeFi, DEX, and AI agent protocols ranked by community activity on airdrops.io.',
+                    projects: [
+                        { name: 'Metric • Swap Route, Provide LP & Refer', status: '304° Hot', xUrl: 'https://airdrops.io/metric/', portalUrl: 'https://airdrops.io/speculative/' },
+                        { name: 'Elysium & TxFlow • Bridge & Perps Vault', status: '270° Hot', xUrl: 'https://airdrops.io/elysium/', portalUrl: 'https://airdrops.io/txflow/' },
+                        { name: 'Nova Markets & TermiX • AI Agent Points', status: 'Potential', xUrl: 'https://airdrops.io/nova-markets/', portalUrl: 'https://airdrops.io/termix/' }
+                    ]
                 },
                 {
-                    pillar: "Testnet Program",
-                    badge: "Zero-Capital / Faucet",
-                    badgeColor: "bg-violet-500/15 text-violet-700 dark:text-violet-400",
-                    text: "Flop Labs / Network incentivized testnet interactions, cross-chain bridge stress tests, and early validator/node feedback quests."
+                    track: 'testnet',
+                    pillar: '3. Incentivized Testnet Programs',
+                    badge: 'Free Faucet',
+                    badgeColor: 'bg-violet-500/15 text-violet-700 dark:text-violet-400',
+                    summary: 'Active zero-cost testnet networks and validator missions currently open on airdrops.io.',
+                    projects: [
+                        { name: 'RocX • Join Testnet, Check-In & Social', status: 'New Testnet', xUrl: 'https://airdrops.io/rocx/', portalUrl: 'https://airdrops.io/testnets/' },
+                        { name: 'Florin • Join Testnet & Borrow FUSD', status: 'New Testnet', xUrl: 'https://airdrops.io/florin/', portalUrl: 'https://airdrops.io/testnets/' },
+                        { name: 'Buzzchain • Stake Validator & Post on X', status: 'New • 36°', xUrl: 'https://airdrops.io/buzzchain/', portalUrl: 'https://airdrops.io/testnets/' }
+                    ]
                 },
                 {
-                    pillar: "Creator Campaign",
-                    badge: "InfoFi & SocialFi",
-                    badgeColor: "bg-amber-500/20 text-amber-800 dark:text-[#E58E26]",
-                    text: "Kaito Katalyst (80% pool for creators by attention/output), ChainGPT Buzz (quests & trackable links), and Wanted Network (WNTD) 22% creator mission pool."
+                    track: 'creator',
+                    pillar: '4. Social Missions & Quests',
+                    badge: 'Active Quests',
+                    badgeColor: 'bg-amber-500/20 text-amber-800 dark:text-[#E58E26]',
+                    summary: 'Active mission boards, social proof tasks, and early community quests verified on airdrops.io.',
+                    projects: [
+                        { name: 'DECA • Sign Up, Complete Missions & Refer', status: 'New • 35°', xUrl: 'https://airdrops.io/deca/', portalUrl: 'https://airdrops.io/speculative/' },
+                        { name: 'SmartX • Take Test & Submit Post Link', status: '182° Hot', xUrl: 'https://airdrops.io/smartx/', portalUrl: 'https://airdrops.io/speculative/' },
+                        { name: 'Soei & Voltrade • SOI Points & Throne Drop', status: '191° Hot', xUrl: 'https://airdrops.io/soei/', portalUrl: 'https://airdrops.io/voltrade/' }
+                    ]
                 }
             ]
         };
 
-        const upcomingTokenUnlocks = [
-            {
-                token: 'SUI',
-                name: 'Sui Network',
-                type: 'Cliff Unlock',
-                amount: '64.19M SUI',
-                usdValue: '~$247.1M',
-                supplyPct: '2.18% Circ.',
-                hoursFromNow: 38
-            },
-            {
-                token: 'OP',
-                name: 'Optimism',
-                type: 'Core & Investors',
-                amount: '31.34M OP',
-                usdValue: '~$56.4M',
-                supplyPct: '2.41% Circ.',
-                hoursFromNow: 86
-            },
-            {
-                token: 'APT',
-                name: 'Aptos',
-                type: 'Cliff Unlock',
-                amount: '11.31M APT',
-                usdValue: '~$132.8M',
-                supplyPct: '2.15% Circ.',
-                hoursFromNow: 142
-            }
+        const tokenUnlocksData = [
+            { token: 'SUI', name: 'Sui Network', amount: '64.19M SUI', value: '$225.9M', pct: '2.26%', targetOffsetHours: 38, type: 'Cliff Unlock' },
+            { token: 'APT', name: 'Aptos', amount: '11.31M APT', value: '$138.4M', pct: '2.15%', targetOffsetHours: 74, type: 'Core & Investors' },
+            { token: 'ARB', name: 'Arbitrum', amount: '92.65M ARB', value: '$84.3M', pct: '2.31%', targetOffsetHours: 112, type: 'Team & Advisors' },
+            { token: 'OP', name: 'Optimism', amount: '31.34M OP', value: '$68.9M', pct: '2.50%', targetOffsetHours: 148, type: 'Ecosystem Fund' }
         ];
 
-        const macroCalendarEvents = [
-            {
-                event: 'US ISM Manufacturing PMI',
-                impact: 'HIGH',
-                scheduleLabel: 'Mon • 22:00 WIB',
-                forecast: 'Forecast: 47.6 | Prev: 46.5',
-                note: 'Gauges US industrial activity & USD liquidity tone'
-            },
-            {
-                event: 'US JOLTS Job Openings',
-                impact: 'MEDIUM',
-                scheduleLabel: 'Tue • 22:00 WIB',
-                forecast: 'Forecast: 7.49M | Prev: 7.44M',
-                note: 'Early labor tightness signal ahead of NFP'
-            },
-            {
-                event: 'US Non-Farm Payrolls (NFP) & Unemployment',
-                impact: 'HIGH',
-                scheduleLabel: 'Fri • 20:30 WIB',
-                forecast: 'Forecast: +202K | Unemp: 4.1%',
-                note: 'Primary catalyst for Fed rate cut odds, $BTC & US Stocks'
-            }
+        const macroCalendarData = [
+            { event: 'US ISM Manufacturing PMI', region: 'USD', impact: 'High', forecast: '47.6', previous: '46.5', targetOffsetHours: 29 },
+            { event: 'US Non-Farm Payrolls (NFP)', region: 'USD', impact: 'Critical', forecast: '200K', previous: '12K', targetOffsetHours: 98 },
+            { event: 'US CPI Inflation (YoY)', region: 'USD', impact: 'Critical', forecast: '2.7%', previous: '2.6%', targetOffsetHours: 142 },
+            { event: 'FOMC Interest Rate Decision', region: 'FED', impact: 'Critical', forecast: '4.50%', previous: '4.75%', targetOffsetHours: 164 }
         ];
 
-        window.onload = function () {
-            lucide.createIcons();
-            updateDateHeader();
-            renderPublicSectors();
-            renderUnlocksAndMacro();
-            loadSyncedDailyFeed();
-            renderMarketWatchlist();
-            syncLiveMarketData(true);
-            setInterval(() => {
-                syncOnChainGasBar();
-            }, 30000);
-        };
-
-        async function loadSyncedDailyFeed() {
-            try {
-                const res = await fetch(`data/daily_feed.json?t=${Date.now()}`);
-                if (!res.ok) return;
-                const payload = await res.json();
-                if (payload?.sectors) {
-                    if (Array.isArray(payload.sectors.market) && payload.sectors.market.length) {
-                        curatedSectors.market = payload.sectors.market;
-                    }
-                    if (Array.isArray(payload.sectors.security) && payload.sectors.security.length) {
-                        curatedSectors.security = payload.sectors.security;
-                    }
-                    if (Array.isArray(payload.sectors.ai) && payload.sectors.ai.length) {
-                        curatedSectors.ai = payload.sectors.ai;
-                    }
-                    if (Array.isArray(payload.sectors.general) && payload.sectors.general.length) {
-                        curatedSectors.general = payload.sectors.general;
-                    }
-                }
-                if (Array.isArray(payload?.airdropPillars) && payload.airdropPillars.length) {
-                    curatedSectors.airdropPillars = payload.airdropPillars;
-                }
-                renderPublicSectors();
-                if (payload?.updatedAt) {
-                    const syncDate = new Date(payload.updatedAt);
-                    const formattedSync = syncDate.toLocaleString('en-US', {
-                        month: 'short',
-                        day: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                    });
-                    const feedTimeEl = document.getElementById('feed-updated-time');
-                    if (feedTimeEl) {
-                        feedTimeEl.textContent = `Auto-synced: ${formattedSync}${payload.session ? ' • ' + payload.session : ''}`;
-                        feedTimeEl.dataset.autoSynced = 'true';
-                    }
-                }
-            } catch (err) {
-                console.warn('Using default sector snapshot:', err);
-            }
-        }
-
-        function updateDateHeader() {
-            const now = new Date();
-            const formatted = now.toLocaleDateString('en-US', {
-                weekday: 'long',
-                month: 'short',
-                day: 'numeric',
-                year: 'numeric'
-            });
-            document.getElementById('current-date-display').textContent = `${formatted} • Public Real-Time Feed`;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2600);
         }
 
         function toggleTheme() {
-            document.documentElement.classList.toggle('dark');
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
         }
 
-        function renderPublicSectors() {
-            const renderBullets = (elementId, items) => {
-                const ul = document.getElementById(elementId);
-                if (!ul) return;
-                ul.innerHTML = items.map((text, idx) => `
-                    <li class="flex items-start gap-2.5">
-                        <span class="mt-0.5 w-5 h-5 rounded-md bg-amber-500/15 text-amber-800 dark:text-[#E58E26] font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                        <span>${escapeHtml(text)}</span>
-                    </li>
-                `).join('');
-            };
-
-            renderBullets('feed-market', curatedSectors.market);
-            renderBullets('feed-security', curatedSectors.security);
-            renderBullets('feed-ai', curatedSectors.ai);
-            renderBullets('feed-general', curatedSectors.general);
-
-            const airdropGrid = document.getElementById('feed-airdrop-grid');
-            if (airdropGrid) {
-                airdropGrid.innerHTML = curatedSectors.airdropPillars.map(item => `
-                    <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-[#16120F] border border-amber-900/15 dark:border-amber-500/20 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">${escapeHtml(item.pillar)}</span>
-                            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${item.badgeColor}">${escapeHtml(item.badge)}</span>
-                        </div>
-                        <p class="text-xs sm:text-[13px] text-slate-700 dark:text-amber-50/85 leading-relaxed">${escapeHtml(item.text)}</p>
-                    </div>
-                `).join('');
-            }
+        function updateCurrentDate() {
+            const el = document.getElementById('current-date-display');
+            if (!el) return;
+            const now = new Date();
+            el.textContent = now.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            }) + ' • Public Intelligence Feed';
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-
-        function formatCountdownHours(totalHours) {
-            const days = Math.floor(totalHours / 24);
-            const hrs = totalHours % 24;
-            return days > 0 ? `in ${days}d ${hrs}h` : `in ${hrs}h`;
-        }
-
-        function renderUnlocksAndMacro() {
-            const unlocksEl = document.getElementById('token-unlocks-list');
-            if (unlocksEl) {
-                unlocksEl.innerHTML = upcomingTokenUnlocks.map(item => `
-                    <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs sm:text-sm font-extrabold font-mono text-slate-950 dark:text-white">$${escapeHtml(item.token)}</span>
-                                <span class="text-xs text-slate-600 dark:text-amber-200/70 truncate">${escapeHtml(item.name)}</span>
-                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-[#E58E26]">${escapeHtml(item.type)}</span>
-                            </div>
-                            <p class="text-[11px] font-mono text-slate-600 dark:text-amber-200/65 mt-1">
-                                ${escapeHtml(item.amount)} (${escapeHtml(item.usdValue)}) • <span class="text-rose-600 dark:text-rose-400 font-semibold">${escapeHtml(item.supplyPct)}</span>
-                            </p>
-                        </div>
-                        <span class="shrink-0 text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/25">
-                            ${formatCountdownHours(item.hoursFromNow)}
-                        </span>
-                    </div>
-                `).join('');
-            }
-
-            const macroEl = document.getElementById('macro-calendar-list');
-            if (macroEl) {
-                macroEl.innerHTML = macroCalendarEvents.map(ev => {
-                    const isHigh = ev.impact === 'HIGH';
-                    const badgeClass = isHigh
-                        ? 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border-rose-500/25'
-                        : 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/25';
-                    return `
-                        <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">${escapeHtml(ev.event)}</span>
-                                    <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${badgeClass}">${escapeHtml(ev.impact)}</span>
-                                </div>
-                                <p class="text-[11px] font-mono text-slate-700 dark:text-amber-100/80 mt-1">${escapeHtml(ev.forecast)}</p>
-                                <p class="text-[11px] text-slate-500 dark:text-amber-200/60 mt-0.5">${escapeHtml(ev.note)}</p>
-                            </div>
-                            <span class="shrink-0 text-[11px] font-mono font-semibold px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-400">
-                                ${escapeHtml(ev.scheduleLabel)}
-                            </span>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-
-        function renderMarketWatchlist() {
-            const tbody = document.getElementById('market-watchlist-body');
-            const list = marketWatchlistData[activeMarketTab] || [];
-            tbody.innerHTML = '';
-
-            list.forEach(item => {
-                const isPos = item.change >= 0;
-                const badgeClass = isPos
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-rose-500/15 text-rose-700 dark:text-rose-400';
-
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-amber-50/80 dark:hover:bg-[#2A221C]/60 transition';
-                tr.innerHTML = `
-                    <td class="py-2.5 px-3 font-mono text-xs text-slate-400">${item.rank}</td>
-                    <td class="py-2.5 px-3">
-                        <div class="flex items-center gap-2.5">
-                            <img src="${item.icon}" onerror="this.src='https://placehold.co/28x28/E58E26/111111?text=${item.symbol.slice(0,2)}'" alt="${item.symbol}" class="w-6 h-6 rounded-full shrink-0">
-                            <div>
-                                <span class="font-bold text-slate-900 dark:text-amber-50">${item.symbol}</span>
-                                <span class="text-xs text-slate-500 dark:text-amber-200/60 ml-1.5 hidden sm:inline">${item.name}</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="py-2.5 px-3 font-mono font-semibold text-slate-900 dark:text-white">${item.price}</td>
-                    <td class="py-2.5 px-3">
-                        <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${badgeClass}">
-                            ${isPos ? '+' : ''}${item.change.toFixed(2)}%
-                        </span>
-                    </td>
-                    <td class="py-2.5 px-3 text-xs text-slate-500 dark:text-amber-200/60 hidden sm:table-cell">${item.tag}</td>
-                `;
-                tbody.appendChild(tr);
+        function renderTopPrices() {
+            const items = [
+                { key: 'btc', priceId: 'btc-price', changeId: 'btc-change', decimals: 0 },
+                { key: 'eth', priceId: 'eth-price', changeId: 'eth-change', decimals: 0 },
+                { key: 'sol', priceId: 'sol-price', changeId: 'sol-change', decimals: 2 }
+            ];
+            items.forEach(({ key, priceId, changeId, decimals }) => {
+                const data = livePrices[key];
+                if (!data) return;
+                const priceEl = document.getElementById(priceId);
+                const changeEl = document.getElementById(changeId);
+                if (priceEl) {
+                    priceEl.textContent = `$${Number(data.price).toLocaleString('en-US', {
+                        minimumFractionDigits: decimals,
+                        maximumFractionDigits: decimals
+                    })}`;
+                }
+                if (changeEl) {
+                    const pos = data.change >= 0;
+                    changeEl.textContent = `${pos ? '+' : ''}${Number(data.change).toFixed(2)}%`;
+                    changeEl.className = `text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
+                        pos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
+                    }`;
+                }
             });
+        }
+
+        function updateFearGreedGauge(score, classification) {
+            const clamped = Math.max(0, Math.min(100, Number(score) || 22));
+            const label = classification || (clamped <= 24 ? 'Extreme Fear' : clamped <= 44 ? 'Fear' : clamped <= 55 ? 'Neutral' : clamped <= 74 ? 'Greed' : 'Extreme Greed');
+            const textEl = document.getElementById('sentiment-display-text');
+            const descEl = document.getElementById('fg-label-desc');
+            const scoreEl = document.getElementById('fg-score-display');
+            const arcEl = document.getElementById('fg-arc');
+            const needleEl = document.getElementById('fg-needle');
+
+            if (textEl) textEl.textContent = `${clamped} (${label})`;
+            if (scoreEl) scoreEl.textContent = `${clamped}/100`;
+            if (descEl) {
+                if (clamped <= 30) {
+                    descEl.textContent = `${label} — Accumulation Zone`;
+                    descEl.className = 'text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-1';
+                } else if (clamped <= 60) {
+                    descEl.textContent = `${label} — Balanced Positioning`;
+                    descEl.className = 'text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-1';
+                } else {
+                    descEl.textContent = `${label} — Elevated Momentum`;
+                    descEl.className = 'text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-1';
+                }
+            }
+            const totalLen = 150.8;
+            if (arcEl) arcEl.setAttribute('stroke-dashoffset', (totalLen * (1 - clamped / 100)).toFixed(1));
+            if (needleEl) {
+                const angle = -90 + (clamped / 100) * 180;
+                needleEl.setAttribute('transform', `rotate(${angle.toFixed(1)}, 60, 60)`);
+            }
+        }
+
+        function renderTvlMetrics() {
+            const cryptoEl = document.getElementById('crypto-tvl-value');
+            const rwaEl = document.getElementById('rwa-tvl-value');
+            const stocksEl = document.getElementById('stocks-cap-value');
+            if (cryptoEl) cryptoEl.textContent = tvlMetrics.cryptoTvl;
+            if (rwaEl) rwaEl.textContent = tvlMetrics.rwaTvl;
+            if (stocksEl) stocksEl.textContent = tvlMetrics.stocksCap;
         }
 
         function switchMarketTab(tab) {
             activeMarketTab = tab;
-            ['crypto', 'rwa', 'stocks'].forEach(t => {
+            ['crypto', 'rwa', 'stocks'].forEach((t) => {
                 const btn = document.getElementById(`tab-${t}`);
+                if (!btn) return;
                 if (t === tab) {
                     btn.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-[#E58E26] text-slate-950 shadow-sm transition';
                 } else {
@@ -903,394 +807,399 @@
             renderMarketWatchlist();
         }
 
-        async function syncLiveMarketData(isSilent = false) {
-            const btn = document.getElementById('btn-sync-market');
-            const statusEl = document.getElementById('market-sync-status');
-            const tvlBadge = document.getElementById('tvl-sync-badge');
-            btn.classList.add('opacity-70', 'pointer-events-none');
-            if (!isSilent) showToast('Refreshing live market & TVL data...');
+        function renderMarketWatchlist() {
+            const tbody = document.getElementById('market-watchlist-body');
+            if (!tbody) return;
+            const rows = marketWatchlistData[activeMarketTab] || [];
+            tbody.innerHTML = rows.map((item) => {
+                const pos = Number(item.change) >= 0;
+                return `
+                    <tr class="hover:bg-amber-500/5 transition">
+                        <td class="py-2.5 px-3 font-mono text-xs text-slate-500 dark:text-amber-200/60">${item.rank}</td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-2.5">
+                                <img src="${item.icon}" onerror="this.src='https://placehold.co/28x28/EA580C/FFFFFF?text=${item.symbol.slice(0,2)}'" alt="${item.symbol}" class="w-6 h-6 rounded-full shrink-0">
+                                <div>
+                                    <span class="font-bold text-slate-950 dark:text-white">${item.symbol}</span>
+                                    <span class="text-xs text-slate-500 dark:text-amber-200/60 block sm:inline sm:ml-1.5">${item.name}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="py-2.5 px-3 font-mono font-bold text-slate-950 dark:text-white">${item.price}</td>
+                        <td class="py-2.5 px-3">
+                            <span class="text-xs font-mono font-bold px-2 py-0.5 rounded ${
+                                pos ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
+                            }">${pos ? '+' : ''}${Number(item.change).toFixed(2)}%</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 dark:text-amber-200/70 hidden sm:table-cell">${item.tag}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
 
-            try {
-                let cryptoSynced = false;
-                let tvlSynced = false;
+        function formatCountdown(hoursOffset) {
+            const totalMins = Math.max(15, Math.round(hoursOffset * 60));
+            const days = Math.floor(totalMins / (60 * 24));
+            const hrs = Math.floor((totalMins % (60 * 24)) / 60);
+            return days > 0 ? `${days}d ${hrs}h` : `${hrs}h`;
+        }
 
-                // 1. Fetch Live DefiLlama Total Crypto DeFi TVL
-                try {
-                    const tvlRes = await fetch('https://api.llama.fi/v2/chains');
-                    if (tvlRes.ok) {
-                        const chains = await tvlRes.json();
-                        if (Array.isArray(chains) && chains.length > 0) {
-                            const totalTvlUsd = chains.reduce((acc, c) => acc + (Number(c.tvl) || 0), 0);
-                            if (totalTvlUsd > 0) {
-                                tvlSynced = true;
-                                const tvlB = (totalTvlUsd / 1e9).toFixed(2);
-                                tvlMetrics.cryptoTvl = `$${tvlB}B`;
-                                document.getElementById('crypto-tvl-value').textContent = tvlMetrics.cryptoTvl;
-                            }
-                        }
-                    }
-                } catch (e) {
-                    console.warn('DefiLlama TVL fallback used:', e);
-                }
+        function renderUnlocksAndMacro() {
+            const unlocksEl = document.getElementById('token-unlocks-list');
+            const macroEl = document.getElementById('macro-calendar-list');
 
-                // 2. Fetch Live CoinGecko Prices (Crypto & RWA)
-                const ids = 'bitcoin,ethereum,solana,binancecoin,ripple,dogecoin,cardano,avalanche-2,chainlink,sui,stellar,tether-gold,ondo-us-dollar-yield,quant,pax-gold,ondo-finance,algorand,centrifuge,realio-network';
-                const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
-                if (res.ok) {
-                    const data = await res.json();
-                    cryptoSynced = true;
+            if (unlocksEl) {
+                unlocksEl.innerHTML = tokenUnlocksData.map((u) => `
+                    <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-mono font-extrabold text-slate-950 dark:text-white">$${u.token}</span>
+                                <span class="text-[11px] text-slate-600 dark:text-amber-200/70">${u.name}</span>
+                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-400">${u.pct} Supply</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-amber-200/60 mt-0.5">${u.amount} (${u.value}) • ${u.type}</p>
+                        </div>
+                        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-amber-500/10 text-slate-800 dark:text-amber-200 shrink-0">
+                            in ${formatCountdown(u.targetOffsetHours)}
+                        </span>
+                    </div>
+                `).join('');
+            }
 
-                    if (data.bitcoin) {
-                        livePrices.btc = { price: data.bitcoin.usd, change: data.bitcoin.usd_24h_change };
-                        updateTickerUI('btc', livePrices.btc);
-                    }
-                    if (data.ethereum) {
-                        livePrices.eth = { price: data.ethereum.usd, change: data.ethereum.usd_24h_change };
-                        updateTickerUI('eth', livePrices.eth);
-                    }
-                    if (data.solana) {
-                        livePrices.sol = { price: data.solana.usd, change: data.solana.usd_24h_change };
-                        updateTickerUI('sol', livePrices.sol);
-                    }
-
-                    const mapIdToSymbol = {
-                        bitcoin: 'BTC', ethereum: 'ETH', solana: 'SOL', binancecoin: 'BNB',
-                        ripple: 'XRP', dogecoin: 'DOGE', cardano: 'ADA', 'avalanche-2': 'AVAX',
-                        chainlink: 'LINK', sui: 'SUI'
-                    };
-                    marketWatchlistData.crypto.forEach(item => {
-                        const foundId = Object.keys(mapIdToSymbol).find(k => mapIdToSymbol[k] === item.symbol);
-                        if (foundId && data[foundId]) {
-                            const p = data[foundId].usd;
-                            item.price = p >= 100 ? `$${p.toLocaleString('en-US', { maximumFractionDigits: 0 })}` : `$${p.toFixed(2)}`;
-                            item.change = data[foundId].usd_24h_change || item.change;
-                        }
-                    });
-
-                    const rwaMap = {
-                        chainlink: 'LINK', stellar: 'XLM', 'tether-gold': 'XAUT',
-                        'ondo-us-dollar-yield': 'USDY', quant: 'QNT', 'pax-gold': 'PAXG',
-                        'ondo-finance': 'ONDO', algorand: 'ALGO', centrifuge: 'CFG',
-                        'realio-network': 'RIO'
-                    };
-                    marketWatchlistData.rwa.forEach(item => {
-                        const foundId = Object.keys(rwaMap).find(k => rwaMap[k] === item.symbol);
-                        if (foundId && data[foundId]) {
-                            const p = data[foundId].usd;
-                            item.price = p >= 100 ? `$${p.toLocaleString('en-US', { maximumFractionDigits: 0 })}` : `$${p.toFixed(2)}`;
-                            item.change = data[foundId].usd_24h_change || item.change;
-                        }
-                    });
-
-                    // 2b. Fetch Live US Stocks Prices (NVDA, AAPL, MSFT, etc.) with multi-source fallback
-                    await syncUsStocksLive(marketWatchlistData.stocks);
-
-                    renderMarketWatchlist();
-                }
-
-                // 3. Fetch Live Fear & Greed Index
-                const fgRes = await fetch('https://api.alternative.me/fng/?limit=1');
-                if (fgRes.ok) {
-                    const fgData = await fgRes.json();
-                    if (fgData?.data?.[0]) {
-                        const val = parseInt(fgData.data[0].value, 10);
-                        const cls = fgData.data[0].value_classification;
-                        updateSentimentGauge(val, cls);
-                    }
-                }
-
-                // 4. Fetch Live On-Chain Gas Fees (ETH, Base, Arbitrum via Public RPC)
-                await syncOnChainGasBar();
-
-                const timeLabel = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-                if (statusEl) statusEl.textContent = cryptoSynced ? `Live API (${timeLabel})` : `Snapshot (${timeLabel})`;
-                if (tvlBadge) tvlBadge.textContent = tvlSynced ? `Live TVL (${timeLabel})` : `Updated (${timeLabel})`;
-                const feedTimeEl = document.getElementById('feed-updated-time');
-                if (feedTimeEl && !feedTimeEl.dataset.autoSynced) {
-                    feedTimeEl.textContent = `Last synced at ${timeLabel}`;
-                }
-
-                if (!isSilent) showToast('Live market & TVL data refreshed!');
-            } catch (err) {
-                console.warn('Sync fallback:', err);
-                if (!isSilent) showToast('Showing latest cached snapshot.');
-            } finally {
-                btn.classList.remove('opacity-70', 'pointer-events-none');
+            if (macroEl) {
+                macroEl.innerHTML = macroCalendarData.map((m) => `
+                    <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-400">${m.region}</span>
+                                <span class="text-xs font-bold text-slate-950 dark:text-white">${m.event}</span>
+                            </div>
+                            <p class="text-[11px] font-mono text-slate-500 dark:text-amber-200/60 mt-0.5">Est: ${m.forecast} • Prev: ${m.previous}</p>
+                        </div>
+                        <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-amber-500/10 text-slate-800 dark:text-amber-200 shrink-0">
+                            in ${formatCountdown(m.targetOffsetHours)}
+                        </span>
+                    </div>
+                `).join('');
             }
         }
 
-        function updateTickerUI(coin, info) {
-            const priceEl = document.getElementById(`${coin}-price`);
-            const changeEl = document.getElementById(`${coin}-change`);
-            if (!priceEl || !changeEl) return;
+        function filterAirdropTrack(track) {
+            activeAirdropTrack = track;
+            ['all', 'ambassador', 'airdrop', 'testnet', 'creator'].forEach((t) => {
+                const btn = document.getElementById(`airdrop-tab-${t}`);
+                if (!btn) return;
+                if (t === track) {
+                    btn.className = 'px-2.5 py-1 text-[11px] font-bold rounded-lg bg-[#E58E26] text-slate-950 shadow-sm transition';
+                } else {
+                    btn.className = 'px-2.5 py-1 text-[11px] font-semibold rounded-lg text-slate-700 dark:text-amber-200/70 hover:text-slate-950 dark:hover:text-white transition';
+                }
+            });
+            renderAirdropPillars();
+        }
 
-            priceEl.textContent = info.price >= 1000
-                ? `$${info.price.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
-                : `$${info.price.toFixed(2)}`;
+        function renderAirdropPillars() {
+            const grid = document.getElementById('feed-airdrop-grid');
+            if (!grid) return;
 
-            const isPos = info.change >= 0;
-            changeEl.textContent = `${isPos ? '+' : ''}${info.change.toFixed(2)}%`;
-            changeEl.className = `text-xs font-mono font-bold px-2 py-0.5 rounded-md ${
-                isPos
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
-            }`;
+            const filtered = activeAirdropTrack === 'all'
+                ? curatedSectors.airdropPillars
+                : curatedSectors.airdropPillars.filter((item) => item.track === activeAirdropTrack);
+
+                    grid.innerHTML = filtered.map((card) => {
+                const projectsHtml = Array.isArray(card.projects) && card.projects.length > 0
+                    ? `<div class="space-y-2 pt-2 border-t border-amber-900/10 dark:border-amber-500/15">
+                        ${card.projects.map((p) => `
+                            <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-[#221C18] border border-amber-900/10 dark:border-amber-500/15">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-950 dark:text-white">${p.name}</span>
+                                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-700 dark:text-orange-300">${p.status}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <a href="${p.xUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono font-bold rounded-md bg-slate-900 text-white hover:bg-slate-700 transition" title="View Guide on airdrops.io">
+                                        <span>airdrops.io</span>
+                                    </a>
+                                    <a href="${p.portalUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-mono font-bold rounded-md bg-[#E58E26] text-slate-950 hover:bg-amber-400 transition" title="Open Category / Guide">
+                                        <span>Guide ↗</span>
+                                    </a>
+                                </div>
+                            </div>
+                        `).join('')}
+                       </div>`
+                    : `<div class="pt-2 border-t border-amber-900/10 dark:border-amber-500/15 text-[11px] font-mono text-slate-500 dark:text-amber-200/60">No new verified updates in the last 7 days.</div>`;
+
+                return `
+                    <div class="p-4 rounded-xl bg-amber-50/80 dark:bg-[#16120F]/90 border border-amber-900/15 dark:border-amber-500/20 flex flex-col justify-between gap-3">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-xs sm:text-sm font-extrabold text-slate-950 dark:text-white">${card.pillar}</h4>
+                                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${card.badgeColor}">${card.badge}</span>
+                            </div>
+                            <p class="text-xs text-slate-700 dark:text-amber-100/80 leading-relaxed">${card.summary || card.text || ''}</p>
+                        </div>
+                        ${projectsHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPublicSectors() {
+            const sectorMap = [
+                { id: 'feed-market', items: curatedSectors.market },
+                { id: 'feed-security', items: curatedSectors.security },
+                { id: 'feed-ai', items: curatedSectors.ai },
+                { id: 'feed-general', items: curatedSectors.general }
+            ];
+
+            sectorMap.forEach(({ id, items }) => {
+                const ul = document.getElementById(id);
+                if (!ul) return;
+                ul.innerHTML = items.map((text, idx) => `
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-5 h-5 rounded-md bg-[#E58E26]/20 text-amber-900 dark:text-[#E58E26] font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                        <span>${text}</span>
+                    </li>
+                `).join('');
+            });
+
+            renderAirdropPillars();
+        }
+
+        async function loadSyncedDailyFeed() {
+            try {
+                const res = await fetch(`data/daily_feed.json?t=${Date.now()}`);
+                if (!res.ok) return;
+                const payload = await res.json();
+                if (payload?.sectors) {
+                    if (Array.isArray(payload.sectors.market) && payload.sectors.market.length) curatedSectors.market = payload.sectors.market;
+                    if (Array.isArray(payload.sectors.security) && payload.sectors.security.length) curatedSectors.security = payload.sectors.security;
+                    if (Array.isArray(payload.sectors.ai) && payload.sectors.ai.length) curatedSectors.ai = payload.sectors.ai;
+                    if (Array.isArray(payload.sectors.general) && payload.sectors.general.length) curatedSectors.general = payload.sectors.general;
+                }
+                if (Array.isArray(payload?.airdropPillars) && payload.airdropPillars.length) {
+                    const tracks = ['ambassador', 'airdrop', 'testnet', 'creator'];
+                    curatedSectors.airdropPillars = payload.airdropPillars.map((item, idx) => ({
+                        ...curatedSectors.airdropPillars[idx],
+                        ...item,
+                        track: item.track || tracks[idx] || 'airdrop',
+                        summary: item.summary || item.text || curatedSectors.airdropPillars[idx]?.summary || ''
+                    }));
+                }
+
+                renderPublicSectors();
+
+                const feedTimeEl = document.getElementById('feed-updated-time');
+                if (feedTimeEl && payload?.updatedAt) {
+                    const dt = new Date(payload.updatedAt);
+                    const syncDate = dt.toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    feedTimeEl.textContent = `Auto-synced: ${syncDate}${payload.session ? ' • ' + payload.session : ''}`;
+                    feedTimeEl.dataset.autoSynced = "true";
+                }
+            } catch (err) {
+                console.warn('Using default curated sectors:', err.message);
+            }
+        }
+
+        async function fetchEvmGasGwei(rpcUrl) {
+            const res = await fetch(rpcUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_gasPrice', params: [], id: 1 })
+            });
+            const json = await res.json();
+            if (!json?.result) throw new Error('Invalid RPC response');
+            return parseInt(json.result, 16) / 1e9;
+        }
+
+        async function fetchSolanaFeeSol() {
+            const res = await fetch('https://api.mainnet-beta.solana.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getRecentPrioritizationFees', params: [] })
+            });
+            const json = await res.json();
+            const fees = Array.isArray(json?.result) ? json.result.map((f) => f.prioritizationFee || 0) : [];
+            const avgMicroLamports = fees.length ? fees.reduce((a, b) => a + b, 0) / fees.length : 0;
+            const totalSol = (5000 + (avgMicroLamports * 200000) / 1e6) / 1e9;
+            return totalSol;
         }
 
         async function syncOnChainGasBar() {
-            const fetchRpcGasGwei = async (rpcUrls) => {
-                for (const url of rpcUrls) {
-                    try {
-                        const res = await fetch(url, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_gasPrice', params: [], id: 1 })
-                        });
-                        if (!res.ok) continue;
-                        const data = await res.json();
-                        if (data?.result) {
-                            const wei = parseInt(data.result, 16);
-                            if (!Number.isNaN(wei) && wei > 0) {
-                                return wei / 1e9;
-                            }
-                        }
-                    } catch (_) {
-                        // Try next RPC endpoint
-                    }
-                }
-                return null;
-            };
+            const statusEl = document.getElementById('gas-sync-status');
+            try {
+                const [ethGwei, baseGwei, arbGwei, solFee] = await Promise.all([
+                    fetchEvmGasGwei('https://ethereum-rpc.publicnode.com'),
+                    fetchEvmGasGwei('https://mainnet.base.org'),
+                    fetchEvmGasGwei('https://arb1.arbitrum.io/rpc'),
+                    fetchSolanaFeeSol().catch(() => 0.000005)
+                ]);
 
-            const fetchSolanaFeeSol = async (rpcUrls) => {
-                for (const url of rpcUrls) {
-                    try {
-                        const res = await fetch(url, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getRecentPrioritizationFees', params: [] })
-                        });
-                        if (!res.ok) continue;
-                        const data = await res.json();
-                        if (Array.isArray(data?.result) && data.result.length > 0) {
-                            const recent = data.result.slice(-20);
-                            const avgMicroLamports = recent.reduce((acc, r) => acc + (Number(r.prioritizationFee) || 0), 0) / recent.length;
-                            const priorityLamports = (avgMicroLamports * 200000) / 1e6;
-                            const totalLamports = 5000 + priorityLamports;
-                            return totalLamports / 1e9;
-                        }
-                    } catch (_) {
-                        // Try next Solana RPC endpoint
-                    }
-                }
-                return null;
-            };
-
-            const [ethGwei, solFee, baseGwei, arbGwei] = await Promise.all([
-                fetchRpcGasGwei(['https://ethereum-rpc.publicnode.com', 'https://cloudflare-eth.com']),
-                fetchSolanaFeeSol(['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com']),
-                fetchRpcGasGwei(['https://mainnet.base.org', 'https://base-rpc.publicnode.com']),
-                fetchRpcGasGwei(['https://arb1.arbitrum.io/rpc', 'https://arbitrum-one-rpc.publicnode.com'])
-            ]);
-
-            let rpcSuccess = false;
-
-            if (ethGwei !== null) {
-                rpcSuccess = true;
                 const ethEl = document.getElementById('eth-gas-value');
-                const badgeEl = document.getElementById('eth-gas-badge');
-                if (ethEl) ethEl.textContent = `${ethGwei < 1 ? ethGwei.toFixed(2) : ethGwei.toFixed(1)} Gwei`;
-                if (badgeEl) {
-                    if (ethGwei <= 18) {
-                        badgeEl.textContent = 'Low';
-                        badgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400';
-                    } else if (ethGwei <= 40) {
-                        badgeEl.textContent = 'Normal';
-                        badgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400';
-                    } else {
-                        badgeEl.textContent = 'High';
-                        badgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-400';
-                    }
+                const ethBadge = document.getElementById('eth-gas-badge');
+                if (ethEl) ethEl.textContent = `${ethGwei.toFixed(1)} Gwei`;
+                if (ethBadge) {
+                    ethBadge.textContent = ethGwei < 20 ? 'Low' : ethGwei < 45 ? 'Normal' : 'High';
                 }
-            }
 
-            if (solFee !== null) {
-                rpcSuccess = true;
                 const solEl = document.getElementById('sol-gas-value');
-                const solBadgeEl = document.getElementById('sol-gas-badge');
                 if (solEl) solEl.textContent = `${solFee.toFixed(6)} SOL`;
-                if (solBadgeEl) {
-                    if (solFee <= 0.00005) {
-                        solBadgeEl.textContent = 'Fast';
-                        solBadgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400';
-                    } else {
-                        solBadgeEl.textContent = 'Busy';
-                        solBadgeEl.className = 'text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-400';
-                    }
-                }
-            }
 
-            if (baseGwei !== null) {
-                rpcSuccess = true;
                 const baseEl = document.getElementById('base-gas-value');
-                if (baseEl) baseEl.textContent = `${baseGwei < 0.1 ? baseGwei.toFixed(3) : baseGwei.toFixed(2)} Gwei`;
-            }
+                if (baseEl) baseEl.textContent = `${baseGwei.toFixed(3)} Gwei`;
 
-            if (arbGwei !== null) {
-                rpcSuccess = true;
                 const arbEl = document.getElementById('arb-gas-value');
-                if (arbEl) arbEl.textContent = `${arbGwei < 0.1 ? arbGwei.toFixed(3) : arbGwei.toFixed(2)} Gwei`;
-            }
+                if (arbEl) arbEl.textContent = `${arbGwei.toFixed(3)} Gwei`;
 
-            const gasStatusEl = document.getElementById('gas-sync-status');
-            if (gasStatusEl && rpcSuccess) {
-                const t = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                gasStatusEl.textContent = `RPC Live (${t})`;
+                if (statusEl) statusEl.textContent = 'RPC Live';
+            } catch (err) {
+                if (statusEl) statusEl.textContent = 'RPC Cached';
             }
         }
 
-        async function syncUsStocksLive(stocksList) {
-            if (!Array.isArray(stocksList) || stocksList.length === 0) return;
-
-            const fetchViaProxies = async (targetUrl) => {
-                const proxies = [
-                    `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
-                    `https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`,
-                    `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
-                ];
-                for (const proxyUrl of proxies) {
-                    try {
-                        const res = await fetch(proxyUrl);
-                        if (!res.ok) continue;
-                        const text = await res.text();
-                        if (text && text.trim().length > 0) return text;
-                    } catch (_) {
-                        // Try next proxy endpoint
-                    }
-                }
-                return null;
-            };
-
-            const applyQuoteToList = (symbol, priceVal, changeVal) => {
-                const target = stocksList.find(s => s.symbol.toUpperCase() === symbol.toUpperCase());
-                if (!target || typeof priceVal !== 'number' || Number.isNaN(priceVal) || priceVal <= 0) return false;
-                target.price = priceVal >= 100
-                    ? `$${priceVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                    : `$${priceVal.toFixed(2)}`;
-                if (typeof changeVal === 'number' && !Number.isNaN(changeVal)) {
-                    target.change = Number(changeVal.toFixed(2));
-                }
-                return true;
-            };
-
-            // Source A: Yahoo Finance v8 chart per symbol (via CORS proxy)
-            let updatedCount = 0;
-            await Promise.all(stocksList.map(async (item) => {
-                const yUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(item.symbol)}?interval=1d&range=2d`;
-                const rawJson = await fetchViaProxies(yUrl);
-                if (!rawJson) return;
+        async function syncUsStocksLive() {
+            const symbols = marketWatchlistData.stocks.map((s) => s.symbol);
+            await Promise.all(symbols.map(async (sym, idx) => {
                 try {
-                    const parsed = JSON.parse(rawJson);
-                    const meta = parsed?.chart?.result?.[0]?.meta;
-                    const priceVal = Number(meta?.regularMarketPrice);
-                    const prevClose = Number(meta?.chartPreviousClose ?? meta?.previousClose);
-                    let pctChange = null;
-                    if (!Number.isNaN(priceVal) && priceVal > 0 && !Number.isNaN(prevClose) && prevClose > 0) {
-                        pctChange = ((priceVal - prevClose) / prevClose) * 100;
+                    const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d&range=2d`;
+                    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
+                    const res = await fetch(proxyUrl);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const meta = data?.chart?.result?.[0]?.meta;
+                    if (meta?.regularMarketPrice) {
+                        const price = Number(meta.regularMarketPrice);
+                        const prev = Number(meta.chartPreviousClose || price);
+                        const change = prev > 0 ? ((price - prev) / prev) * 100 : 0;
+                        marketWatchlistData.stocks[idx].price = `$${price.toFixed(2)}`;
+                        marketWatchlistData.stocks[idx].change = Number(change.toFixed(2));
                     }
-                    if (applyQuoteToList(item.symbol, priceVal, pctChange)) {
-                        updatedCount++;
-                    }
-                } catch (_) {
-                    // Ignore malformed response for individual symbol
-                }
+                } catch {}
             }));
-
-            if (updatedCount > 0) return;
-
-            // Source B: Stooq CSV fallback (via CORS proxy)
-            const symbolsParam = stocksList.map(s => `${s.symbol.toLowerCase()}.us`).join('+');
-            const stooqDirectUrl = `https://stooq.com/q/l/?s=${symbolsParam}&f=sd2t2ohlcv&h&e=csv`;
-            const csvText = await fetchViaProxies(stooqDirectUrl);
-            if (!csvText) return;
-
-            const lines = String(csvText).trim().split(/\r?\n/);
-            for (let i = 1; i < lines.length; i++) {
-                const cols = lines[i].split(',');
-                if (cols.length < 7) continue;
-                const rawSymbol = cols[0].trim().toUpperCase().replace(/\.US$/, '');
-                const openVal = parseFloat(cols[3]);
-                const closeVal = parseFloat(cols[6]);
-                if (!rawSymbol || Number.isNaN(closeVal) || closeVal <= 0) continue;
-                const pctChange = (!Number.isNaN(openVal) && openVal > 0)
-                    ? ((closeVal - openVal) / openVal) * 100
-                    : null;
-                applyQuoteToList(rawSymbol, closeVal, pctChange);
-            }
         }
 
-        function updateSentimentGauge(score, classification) {
-            const safeScore = Math.min(100, Math.max(0, score || 22));
-            document.getElementById('sentiment-display-text').textContent = `${safeScore} (${classification})`;
-            document.getElementById('fg-score-display').textContent = `${safeScore}/100`;
+        async function syncLiveMarketData(silent = false) {
+            const statusEl = document.getElementById('market-sync-status');
+            const tvlBadgeEl = document.getElementById('tvl-sync-badge');
+            let cryptoSynced = false;
 
-            const offset = 150.8 - (safeScore / 100) * 150.8;
-            document.getElementById('fg-arc').setAttribute('stroke-dashoffset', offset.toFixed(1));
+            try {
+                const ids = [
+                    'bitcoin', 'ethereum', 'solana', 'binancecoin', 'ripple',
+                    'dogecoin', 'cardano', 'avalanche-2', 'chainlink', 'sui',
+                    'stellar', 'ondo-finance', 'usdy', 'pax-gold', 'tether-gold',
+                    'quant-network', 'algorand', 'centrifuge', 'realio-network'
+                ].join(',');
 
-            const angle = -90 + (safeScore / 100) * 180;
-            document.getElementById('fg-needle').setAttribute('transform', `rotate(${angle.toFixed(1)}, 60, 60)`);
+                const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.bitcoin) livePrices.btc = { price: data.bitcoin.usd, change: data.bitcoin.usd_24h_change || 0 };
+                    if (data.ethereum) livePrices.eth = { price: data.ethereum.usd, change: data.ethereum.usd_24h_change || 0 };
+                    if (data.solana) livePrices.sol = { price: data.solana.usd, change: data.solana.usd_24h_change || 0 };
+                    renderTopPrices();
 
-            const descEl = document.getElementById('fg-label-desc');
-            if (safeScore <= 25) {
-                descEl.textContent = 'Extreme Fear — Accumulation Zone';
-                descEl.className = 'text-[11px] text-rose-600 dark:text-rose-400 font-semibold mt-1';
-            } else if (safeScore <= 46) {
-                descEl.textContent = 'Fear — Cautious Market Tone';
-                descEl.className = 'text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-1';
-            } else if (safeScore <= 54) {
-                descEl.textContent = 'Neutral — Waiting for Catalysts';
-                descEl.className = 'text-[11px] text-slate-600 dark:text-amber-200/70 font-semibold mt-1';
-            } else if (safeScore <= 75) {
-                descEl.textContent = 'Greed — Strong Bid Momentum';
-                descEl.className = 'text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold mt-1';
-            } else {
-                descEl.textContent = 'Extreme Greed — Watch for Overheating';
-                descEl.className = 'text-[11px] text-emerald-600 dark:text-emerald-300 font-semibold mt-1';
+                    const cgMap = {
+                        BTC: 'bitcoin', ETH: 'ethereum', SOL: 'solana', BNB: 'binancecoin', XRP: 'ripple',
+                        DOGE: 'dogecoin', ADA: 'cardano', AVAX: 'avalanche-2', LINK: 'chainlink', SUI: 'sui',
+                        XLM: 'stellar', ONDO: 'ondo-finance', USDY: 'usdy', PAXG: 'pax-gold', XAUT: 'tether-gold',
+                        QNT: 'quant-network', ALGO: 'algorand', CFG: 'centrifuge', RIO: 'realio-network'
+                    };
+
+                    ['crypto', 'rwa'].forEach((group) => {
+                        marketWatchlistData[group].forEach((row) => {
+                            const cgId = cgMap[row.symbol];
+                            if (cgId && data[cgId]?.usd != null) {
+                                const p = Number(data[cgId].usd);
+                                row.price = p >= 100
+                                    ? `$${p.toLocaleString('en-US', { maximumFractionDigits: 0 })}`
+                                    : `$${p.toFixed(2)}`;
+                                row.change = Number((data[cgId].usd_24h_change || 0).toFixed(2));
+                            }
+                        });
+                    });
+                    cryptoSynced = true;
+                }
+            } catch {}
+
+            try {
+                const tvlRes = await fetch('https://api.llama.fi/v2/chains');
+                if (tvlRes.ok) {
+                    const chains = await tvlRes.json();
+                    const totalUsd = Array.isArray(chains) ? chains.reduce((acc, c) => acc + (Number(c.tvl) || 0), 0) : 0;
+                    if (totalUsd > 0) {
+                        tvlMetrics.cryptoTvl = `$${(totalUsd / 1e9).toFixed(2)}B`;
+                        renderTvlMetrics();
+                        if (tvlBadgeEl) tvlBadgeEl.textContent = 'DefiLlama Live';
+                    }
+                }
+            } catch {
+                if (tvlBadgeEl) tvlBadgeEl.textContent = 'Cached Snapshot';
             }
+
+            try {
+                const fngRes = await fetch('https://api.alternative.me/fng/?limit=1');
+                if (fngRes.ok) {
+                    const fngJson = await fngRes.json();
+                    const item = fngJson?.data?.[0];
+                    if (item) updateFearGreedGauge(item.value, item.value_classification);
+                }
+            } catch {}
+
+            await syncUsStocksLive();
+            renderMarketWatchlist();
+
+            const timeLabel = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            if (statusEl) {
+                statusEl.textContent = cryptoSynced ? `Live API (${timeLabel})` : `Cached (${timeLabel})`;
+            }
+            const feedTimeEl = document.getElementById('feed-updated-time');
+            if (feedTimeEl && !feedTimeEl.dataset.autoSynced) {
+                feedTimeEl.textContent = `Last synced at ${timeLabel}`;
+            }
+
+            if (!silent) showToast('Market feed & watchlists refreshed!');
         }
 
         function copyPublicDigestSummary() {
             const summary = [
-                `Web3 Daily Updates (${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })})`,
-                `• $BTC: ${document.getElementById('btc-price').textContent} (${document.getElementById('btc-change').textContent})`,
-                `• $ETH: ${document.getElementById('eth-price').textContent} (${document.getElementById('eth-change').textContent})`,
-                `• $SOL: ${document.getElementById('sol-price').textContent} (${document.getElementById('sol-change').textContent})`,
-                `• Total Crypto TVL: ${tvlMetrics.cryptoTvl} | RWA TVL: ${tvlMetrics.rwaTvl} | US Stocks Cap: ${tvlMetrics.stocksCap}`,
-                `• Sentiment: ${document.getElementById('sentiment-display-text').textContent}`
+                `Web3 Daily Updates (@RinovMRN)`,
+                `• $BTC: $${Math.round(livePrices.btc.price).toLocaleString('en-US')} (${livePrices.btc.change >= 0 ? '+' : ''}${livePrices.btc.change.toFixed(2)}%)`,
+                `• $ETH: $${Math.round(livePrices.eth.price).toLocaleString('en-US')} (${livePrices.eth.change >= 0 ? '+' : ''}${livePrices.eth.change.toFixed(2)}%)`,
+                `• $SOL: $${livePrices.sol.price.toFixed(2)} (${livePrices.sol.change >= 0 ? '+' : ''}${livePrices.sol.change.toFixed(2)}%)`,
+                `• DeFi TVL: ${tvlMetrics.cryptoTvl} | RWA TVL: ${tvlMetrics.rwaTvl}`
             ].join('\n');
 
-            const textArea = document.createElement("textarea");
-            textArea.value = summary;
-            textArea.style.position = "fixed";
-            textArea.style.left = "-9999px";
-            document.body.appendChild(textArea);
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast('Public market & TVL snapshot copied!');
-            } catch (err) {
-                console.error(err);
-            }
-            document.body.removeChild(textArea);
+            const temp = document.createElement('textarea');
+            temp.value = summary;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Daily digest summary copied!');
         }
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = message;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2600);
-        }
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.classList.remove('dark');
+            }
+            if (window.lucide) lucide.createIcons();
+            updateCurrentDate();
+            renderTopPrices();
+            updateFearGreedGauge(22, 'Extreme Fear');
+            renderTvlMetrics();
+            renderMarketWatchlist();
+            renderUnlocksAndMacro();
+            renderPublicSectors();
+            loadSyncedDailyFeed();
+            syncOnChainGasBar();
+            syncLiveMarketData(true);
+            setInterval(syncOnChainGasBar, 30000);
+        });
     </script>
 </body>
 </html>

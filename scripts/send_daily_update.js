@@ -228,8 +228,7 @@ async function main() {
   const feeds = [
     'https://www.coindesk.com/arc/outboundfeeds/rss/',
     'https://cointelegraph.com/rss',
-    'https://decrypt.co/feed',
-    'https://blockworks.co/feed'
+    'https://decrypt.co/feed'
   ];
 
   const [prices, tvlData, sentiment, marketItems, securityItems, aiItems, generalItems] = await Promise.all([
@@ -289,36 +288,60 @@ async function main() {
 
   const airdropPillars = [
     {
-      pillar: 'Ambassador Program',
-      badge: 'Community & Growth',
+      track: 'ambassador',
+      pillar: '1. New Waitlist & Whitelist ($0)',
+      badge: 'Latest • airdrops.io',
       badgeColor: 'bg-sky-500/15 text-sky-700 dark:text-sky-400',
-      text: 'Active regional & content ambassador tracks open across emerging L1/L2 and DePIN ecosystems with monthly token stipends and ecosystem roles.'
+      summary: 'Zero-capital early waitlists & whitelist applications newly listed on airdrops.io.',
+      projects: [
+        { name: 'Supertake • Join Waitlist & Create Takes', status: 'New • 112° Hot', xUrl: 'https://airdrops.io/supertake/', portalUrl: 'https://airdrops.io/speculative/' },
+        { name: 'Null • Submit Email & Join Waitlist', status: 'New • $0 Cost', xUrl: 'https://airdrops.io/null/', portalUrl: 'https://airdrops.io/speculative/' },
+        { name: 'Alloco & MMIX • Whitelist & Points', status: 'New • $0 Cost', xUrl: 'https://airdrops.io/alloco/', portalUrl: 'https://airdrops.io/mmix/' }
+      ]
     },
     {
-      pillar: 'Upcoming Airdrop (Existing Projects)',
-      badge: 'Mainnet & Points',
+      track: 'airdrop',
+      pillar: '2. Potential Retroactive DeFi & Points',
+      badge: 'Ongoing • Pre-TGE',
       badgeColor: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
-      text: 'Variational (VAR) perpetual trading activity, Tzero ($T0) 11% mission supply allocation, and live mainnet points programs from established protocols.'
+      summary: 'Speculative pre-TGE DeFi, DEX, and AI agent protocols ranked by community activity on airdrops.io.',
+      projects: [
+        { name: 'Metric • Swap Route, Provide LP & Refer', status: '304° Hot', xUrl: 'https://airdrops.io/metric/', portalUrl: 'https://airdrops.io/speculative/' },
+        { name: 'Elysium & TxFlow • Bridge & Perps Vault', status: '270° Hot', xUrl: 'https://airdrops.io/elysium/', portalUrl: 'https://airdrops.io/txflow/' },
+        { name: 'Nova Markets & TermiX • AI Agent Points', status: 'Potential', xUrl: 'https://airdrops.io/nova-markets/', portalUrl: 'https://airdrops.io/termix/' }
+      ]
     },
     {
-      pillar: 'Testnet Program',
-      badge: 'Zero-Capital / Faucet',
+      track: 'testnet',
+      pillar: '3. Incentivized Testnet Programs',
+      badge: 'Free Faucet',
       badgeColor: 'bg-violet-500/15 text-violet-700 dark:text-violet-400',
-      text: 'Flop Labs / Network incentivized testnet interactions, cross-chain bridge stress tests, and early validator/node feedback quests.'
+      summary: 'Active zero-cost testnet networks and validator missions currently open on airdrops.io.',
+      projects: [
+        { name: 'RocX • Join Testnet, Check-In & Social', status: 'New Testnet', xUrl: 'https://airdrops.io/rocx/', portalUrl: 'https://airdrops.io/testnets/' },
+        { name: 'Florin • Join Testnet & Borrow FUSD', status: 'New Testnet', xUrl: 'https://airdrops.io/florin/', portalUrl: 'https://airdrops.io/testnets/' },
+        { name: 'Buzzchain • Stake Validator & Post on X', status: 'New • 36°', xUrl: 'https://airdrops.io/buzzchain/', portalUrl: 'https://airdrops.io/testnets/' }
+      ]
     },
     {
-      pillar: 'Creator Campaign',
-      badge: 'InfoFi & SocialFi',
+      track: 'creator',
+      pillar: '4. Social Missions & Quests',
+      badge: 'Active Quests',
       badgeColor: 'bg-amber-500/20 text-amber-800 dark:text-[#E58E26]',
-      text: 'Kaito Katalyst (80% pool for creators by attention/output), ChainGPT Buzz quests, & Wanted Network (WNTD) 22% creator mission pool.'
+      summary: 'Active mission boards, social proof tasks, and early community quests verified on airdrops.io.',
+      projects: [
+        { name: 'DECA • Sign Up, Complete Missions & Refer', status: 'New • 35°', xUrl: 'https://airdrops.io/deca/', portalUrl: 'https://airdrops.io/speculative/' },
+        { name: 'SmartX • Take Test & Submit Post Link', status: '182° Hot', xUrl: 'https://airdrops.io/smartx/', portalUrl: 'https://airdrops.io/speculative/' },
+        { name: 'Soei & Voltrade • SOI Points & Throne Drop', status: '191° Hot', xUrl: 'https://airdrops.io/soei/', portalUrl: 'https://airdrops.io/voltrade/' }
+      ]
     }
   ];
 
   const airdropCampaignPoints = [
-    '• Ambassador: Active regional & content ambassador tracks open across emerging L1/L2 & DePIN ecosystems.',
-    '• Upcoming Airdrop (Existing Projects): Variational (VAR) mainnet trading radar & Tzero ($T0) 11% mission supply allocation.',
-    '• Testnet Program: Flop Labs / Network incentivized testnet interactions & early validator/bridge quests.',
-    '• Creator Campaign: Kaito Katalyst (80% creator pool), ChainGPT Buzz quests, & Wanted Network (WNTD) 22% creator missions.'
+    '• New Waitlist ($0): Supertake (112° Hot), Null, Alloco, & MMIX on airdrops.io.',
+    '• Potential DeFi & Points: Metric (304°), Elysium (270°), TxFlow (203°), Nova Markets, & TermiX.',
+    '• Free Testnets: RocX (Check-in & Social), Florin (Borrow FUSD), & Buzzchain (Validator).',
+    '• Social Missions: DECA (35°), SmartX (182°), Soei (191°), & Voltrade.'
   ].join('\n');
 
   saveDailyFeedSnapshot({
@@ -352,11 +375,11 @@ async function main() {
 
     `3/ AI x Web3 & DePIN\n\n${aiNews}`,
 
-    `4/ Airdrop Hunter & Campaign Radar\n\n${airdropCampaignPoints}`,
+    `4/ Potential Airdrop Program (airdrops.io)\n\n${airdropCampaignPoints}`,
 
     `5/ General Web3 & Regulation\n\n${generalNews}`,
 
-    `That's the wrap for today.\n\nWhich sector or campaign are you focusing on this week?`
+    `That's the wrap for today.\n\nWhich sector or potential airdrop are you farming this week?`
   ];
 
   for (const post of threadPosts) {
@@ -366,7 +389,7 @@ async function main() {
 
   saveSeenHeadlines([...seenList, ...newlySeen]);
   const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
-  console.log(`Selesai (${sessionLabel}) dalam ${elapsedSec}s | ${threadPosts.length} pesan terkirim.`);
+  console.log(`Selesai (${sessionLabel}) dalam ${elapsedSec}s | ${threadPosts.length} pesan terkirim | ${newlySeen.length} headline baru.`);
 }
 
 main().catch((err) => {
