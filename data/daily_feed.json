@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-01T03:23:43.805Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-01T20:36:26.469Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe",
-      "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
-      "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in"
+      "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
+      "Live updates: Bitcoin rises to $60,000 in tepid bounce after November tumble",
+      "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks"
     ],
     "security": [
-      "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
-      "Cosmos Hub validators halt blockchain to patch security flaw",
-      "Mercado Bitcoin restores more trading services after $49M hack"
+      "Nvidia CEO faces closed-door congressional panel over China security concerns",
+      "Judge backs six-week deadline to return crypto from Binance hack",
+      "French bank’s $133M hack tops November crypto-linked thefts: PeckShield"
     ],
     "ai": [
-      "Anthropic's AI finds new way to attack encryption but poses no 'real-world' consequences",
-      "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
-      "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in"
+      "Las Vegas fraudster gets 12 years in prison for $24 million fake AI crypto mining scheme",
+      "Ethereum researcher says Anthropic's AI finding vindicates Bitcoin's bet on hashes",
+      "OpenAI struggles to close $20 billion round after cutting valuation"
     ],
     "general": [
-      "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
-      "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-      "Cosmos Hub validators halt blockchain to patch security flaw"
+      "Ripple’s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead",
+      "Uphold buys DLT Finance to expand into regulated tokenized securities in Europe",
+      "Bitcoin investor’s Caribbean enclave would allow only crypto-focused banks"
     ]
   },
   "airdropPillars": [
