@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-03T01:47:04.549Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-03T15:25:55.632Z",
+  "session": "Evening Recap (20:00 WIB)",
   "sectors": {
     "market": [
-      "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
-      "Bitcoin hobbled as U.S. 10-year yield tops 5%, Nasdaq, Nvidia stabilize",
-      "Spot bitcoin ETF outflow streak hits 10 days as price rebound fades"
+      "Saylor's Strategy has the cash to survive bitcoin's plunge, but the real test comes in September 2027",
+      "As bitcoin wilts, there’s one crypto-market sector that’s forging ahead",
+      "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears"
     ],
     "security": [
+      "The U.S. just issued a quantum security warning that could put bitcoin’s math to the test",
       "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open",
-      "Trump-linked USD1’s administrator moves $28 million out of Binance hacker’s wallet",
-      "Binance serves North Korean hackers a court order via 23,444 tiny bitcoin payments"
+      "Trump-linked USD1’s administrator moves $28 million out of Binance hacker’s wallet"
     ],
     "ai": [
-      "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
-      "Amazon releases free coding AI tool Ergo that takes on Anthropic, a company it backs",
-      "World’s second-largest Perp DEX opens registrations for its VAR token airdrop"
+      "Japan's Next Technology has sold 1,300 bitcoin in eight days to pay for AI work",
+      "Cash is getting tight again and the Dollar Index is rallying",
+      "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing"
     ],
     "general": [
-      "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
-      "Dollar stablecoins lead in EU as 2/3 of MiCA-licensed stablecoins are inactive: EBA",
-      "Why crypto companies are rushing to get national bank status"
+      "As bitcoin wilts, there’s one crypto-market sector that’s forging ahead",
+      "Four wallets dormant for 17 years move 50 BTC each after NSA quantum alert",
+      "The U.S. just issued a quantum security warning that could put bitcoin’s math to the test"
     ]
   },
   "airdropPillars": [
