@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-02T11:29:25.020Z",
-  "session": "Evening Recap (20:00 WIB)",
+  "updatedAt": "2026-12-03T01:47:04.549Z",
+  "session": "Morning Brief (10:00 WIB)",
   "sectors": {
     "market": [
-      "Binance serves North Korean hackers a court order via 23,444 tiny bitcoin payments",
-      "Hedge funds have dumped their bitcoin shorts and its not necessarily bullish",
-      "Bitcoin whipsaws around $60,000 as Nvidia scrutiny stalls the AI rebound"
+      "Live updates: Bitcoin holding near $60,000 with interest rates back on the rise",
+      "Bitcoin hobbled as U.S. 10-year yield tops 5%, Nasdaq, Nvidia stabilize",
+      "Spot bitcoin ETF outflow streak hits 10 days as price rebound fades"
     ],
     "security": [
-      "Binance serves North Korean hackers a court order via 23,444 tiny bitcoin payments",
-      "Nvidia CEO faces closed-door congressional panel over China security concerns",
-      "Judge backs six-week deadline to return crypto from Binance hack"
+      "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open",
+      "Trump-linked USD1’s administrator moves $28 million out of Binance hacker’s wallet",
+      "Binance serves North Korean hackers a court order via 23,444 tiny bitcoin payments"
     ],
     "ai": [
+      "Crypto prime broker FalconX weighs capital raise ahead of potential U.S. listing",
       "Amazon releases free coding AI tool Ergo that takes on Anthropic, a company it backs",
-      "World’s second-largest Perp DEX opens registrations for its VAR token airdrop",
-      "Bitcoin whipsaws around $60,000 as Nvidia scrutiny stalls the AI rebound"
+      "World’s second-largest Perp DEX opens registrations for its VAR token airdrop"
     ],
     "general": [
-      "World’s second-largest Perp DEX opens registrations for its VAR token airdrop",
-      "U.S. Senate committee signs off on Trump's SEC picks on way to final confirmation",
-      "Ripple’s dollar stablecoin overtakes Trump-linked equivalent, builds a $280 million lead"
+      "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
+      "Dollar stablecoins lead in EU as 2/3 of MiCA-licensed stablecoins are inactive: EBA",
+      "Why crypto companies are rushing to get national bank status"
     ]
   },
   "airdropPillars": [
