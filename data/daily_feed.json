@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-04T03:58:48.273Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-04T21:17:38.691Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
-      "CFTC proposes new protections for retail investors as it embraces prediction markets",
-      "Bitcoin slid on a cryptography warning that never said which systems were at risk"
+      "Bitcoin’s plunge raises liquidation risk for Trump Media’s $200 million loan",
+      "U.S. CFTC issues prediction markets rule to ensure trades are in public interest",
+      "Bitcoin adds to plunge, falling under $50,000 for first time in nearly three years"
     ],
     "security": [
-      "The U.S. just issued a quantum security warning that could put bitcoin’s math to the test",
-      "Binance CEO Teng apologizes for $6.3 billion North Korea hack, leaves safety fund timeline open",
+      "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
+      "Quantum security scare aside, don’t forget the dollar and U.S. payrolls data",
       "Crypto stocks plunge as cybersecurity shares rally on AI security fears"
     ],
     "ai": [
-      "CFTC proposes new protections for retail investors as it embraces prediction markets",
-      "Bitcoin slid on a cryptography warning that never said which systems were at risk",
-      "Japan's Next Technology has sold 1,300 bitcoin in eight days to pay for AI work"
+      "Bitcoin’s plunge raises liquidation risk for Trump Media’s $200 million loan",
+      "Bitcoin extends decline, tests $50,000 amid AI stock selloff, quantum-resistant tokens rally",
+      "OpenAI revenue said to fall short of target, sparking global AI selloff"
     ],
     "general": [
-      "As bitcoin wilts, there’s one crypto-market sector that’s forging ahead",
-      "Four wallets dormant for 17 years move 50 BTC each after NSA quantum alert",
-      "The U.S. just issued a quantum security warning that could put bitcoin’s math to the test"
+      "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
+      "Quantum security scare aside, don’t forget the dollar and U.S. payrolls data",
+      "Espresso clocks 17-second average in quantum-resistant Bitcoin test"
     ]
   },
   "airdropPillars": [
