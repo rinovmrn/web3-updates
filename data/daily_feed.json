@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-04T21:17:38.691Z",
-  "session": "Scheduled Digest",
+  "updatedAt": "2026-12-05T11:37:09.329Z",
+  "session": "Evening Recap (20:00 WIB)",
   "sectors": {
     "market": [
-      "Bitcoin’s plunge raises liquidation risk for Trump Media’s $200 million loan",
-      "U.S. CFTC issues prediction markets rule to ensure trades are in public interest",
-      "Bitcoin adds to plunge, falling under $50,000 for first time in nearly three years"
+      "Bitcoin falls below $42,000, leaving leveraged traders and bitcoin-backed borrowers exposed",
+      "Margin calls are going out across the industry as bitcoin nosedives, Maple Finance says",
+      "Custody firm Anchorage says it was never Trump Media's bitcoin custodian, despite SEC filings"
     ],
     "security": [
       "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
@@ -13,14 +13,14 @@
       "Crypto stocks plunge as cybersecurity shares rally on AI security fears"
     ],
     "ai": [
+      "Lottura unveils blockchain-based transparent global lottery powered by crypto",
       "Bitcoin’s plunge raises liquidation risk for Trump Media’s $200 million loan",
-      "Bitcoin extends decline, tests $50,000 amid AI stock selloff, quantum-resistant tokens rally",
-      "OpenAI revenue said to fall short of target, sparking global AI selloff"
+      "Bitcoin extends decline, tests $50,000 amid AI stock selloff, quantum-resistant tokens rally"
     ],
     "general": [
-      "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
-      "Quantum security scare aside, don’t forget the dollar and U.S. payrolls data",
-      "Espresso clocks 17-second average in quantum-resistant Bitcoin test"
+      "Custody firm Anchorage says it was never Trump Media's bitcoin custodian, despite SEC filings",
+      "Kraken parent Payward clears key hurdle to become U.S. crypto trust bank",
+      "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade"
     ]
   },
   "airdropPillars": [
