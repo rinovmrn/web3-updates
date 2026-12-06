@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-06T11:30:32.970Z",
-  "session": "Evening Recap (20:00 WIB)",
+  "updatedAt": "2026-12-06T21:00:30.580Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
-      "Stablecoin demand lowers U.S. Treasury yields and lifts the dollar: BIS paper",
-      "Bitcoin falls below $42,000, leaving leveraged traders and bitcoin-backed borrowers exposed"
+      "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
+      "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
+      "Stablecoin demand lowers U.S. Treasury yields and lifts the dollar: BIS paper"
     ],
     "security": [
       "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
@@ -13,9 +13,9 @@
       "Binance announces post-quantum upgrade for blockchain security"
     ],
     "ai": [
-      "Bitcoin rebounds to $44,600 as OpenAI, Anthropic downplay encryption threat",
-      "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
-      "Lottura unveils blockchain-based transparent global lottery powered by crypto"
+      "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
+      "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
+      "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar"
     ],
     "general": [
       "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
