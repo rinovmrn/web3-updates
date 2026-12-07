@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-06T21:00:30.580Z",
-  "session": "Scheduled Digest",
+  "updatedAt": "2026-12-07T12:51:19.832Z",
+  "session": "Evening Recap (20:00 WIB)",
   "sectors": {
     "market": [
-      "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
-      "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
-      "Stablecoin demand lowers U.S. Treasury yields and lifts the dollar: BIS paper"
+      "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
+      "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
+      "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare"
     ],
     "security": [
-      "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
-      "Quantum security scare aside, don’t forget the dollar and U.S. payrolls data",
-      "Binance announces post-quantum upgrade for blockchain security"
+      "Binance announces post-quantum upgrade for blockchain security",
+      "NSA Weighs Security Clearances for AI Cryptography Research: Report",
+      "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know"
     ],
     "ai": [
-      "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
-      "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
-      "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar"
+      "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare",
+      "BN254 explained: What Ethereum’s warning means for crypto",
+      "NSA mulls restrictions on AI-powered cryptography research: Reuters"
     ],
     "general": [
-      "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
-      "Stablecoin demand lowers U.S. Treasury yields and lifts the dollar: BIS paper",
-      "Custody firm Anchorage says it was never Trump Media's bitcoin custodian, despite SEC filings"
+      "UK targets near-final tokenized securities framework by mid-2028",
+      "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
+      "Payward wins conditional OCC approval for US national trust bank"
     ]
   },
   "airdropPillars": [
