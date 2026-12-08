@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-08T02:42:27.364Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-08T14:00:30.294Z",
+  "session": "Evening Recap (20:00 WIB)",
   "sectors": {
     "market": [
-      "Tornado Cash bleeds $44M after Ethereum’s cryptography warning",
-      "Bitcoin treasury firms split on strategy amid market downturn",
-      "Bitcoin regains ground as investors weigh quantum risks, Fed decision"
+      "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
+      "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
+      "BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures"
     ],
     "security": [
-      "CZ urges clear quantum security deadlines, warns of short-term disruption",
-      "Bitcoin’s AI security risks are harder to predict than quantum threats",
-      "Binance announces post-quantum upgrade for blockchain security"
+      "Zcash poll sees near-unanimous support for quantum security measures",
+      "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
+      "CZ urges clear quantum security deadlines, warns of short-term disruption"
     ],
     "ai": [
-      "Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg",
-      "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
-      "Bitcoin’s AI security risks are harder to predict than quantum threats"
+      "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
+      "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
+      "Singapore’s largest bank opens its gold vault to retail with 1-gram tokens"
     ],
     "general": [
-      "Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg",
-      "CZ urges clear quantum security deadlines, warns of short-term disruption",
-      "UK to extend digital securities sandbox to 2032 under Project Athena"
+      "Zcash poll sees near-unanimous support for quantum security measures",
+      "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
+      "ApeChain plans restart after $9.9M exploit and OpenAI security checks"
     ]
   },
   "airdropPillars": [
