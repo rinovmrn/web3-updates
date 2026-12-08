@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-07T12:51:19.832Z",
-  "session": "Evening Recap (20:00 WIB)",
+  "updatedAt": "2026-12-08T02:42:27.364Z",
+  "session": "Morning Brief (10:00 WIB)",
   "sectors": {
     "market": [
-      "Quantum-exposed Bitcoin supply falls 3.7% as early miner moves $714M",
-      "BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week",
-      "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare"
+      "Tornado Cash bleeds $44M after Ethereum’s cryptography warning",
+      "Bitcoin treasury firms split on strategy amid market downturn",
+      "Bitcoin regains ground as investors weigh quantum risks, Fed decision"
     ],
     "security": [
-      "Binance announces post-quantum upgrade for blockchain security",
-      "NSA Weighs Security Clearances for AI Cryptography Research: Report",
-      "If an AI Helps Hack Your Company, Who Pays? Big Companies Don’t Really Know"
+      "CZ urges clear quantum security deadlines, warns of short-term disruption",
+      "Bitcoin’s AI security risks are harder to predict than quantum threats",
+      "Binance announces post-quantum upgrade for blockchain security"
     ],
     "ai": [
-      "Bitcoin ETF assets plunge 21% in a week amid quantum, AI scare",
-      "BN254 explained: What Ethereum’s warning means for crypto",
-      "NSA mulls restrictions on AI-powered cryptography research: Reuters"
+      "Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg",
+      "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
+      "Bitcoin’s AI security risks are harder to predict than quantum threats"
     ],
     "general": [
-      "UK targets near-final tokenized securities framework by mid-2028",
-      "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-      "Payward wins conditional OCC approval for US national trust bank"
+      "Bank lobby backs Maxine Waters’ bid to reclaim House committee chair: Bloomberg",
+      "CZ urges clear quantum security deadlines, warns of short-term disruption",
+      "UK to extend digital securities sandbox to 2032 under Project Athena"
     ]
   },
   "airdropPillars": [
