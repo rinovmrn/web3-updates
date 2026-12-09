@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-08T14:00:30.294Z",
-  "session": "Evening Recap (20:00 WIB)",
+  "updatedAt": "2026-12-09T16:04:03.342Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
-      "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
-      "BitTorrent creator proposes 41% smaller post-quantum Bitcoin signatures"
+      "Polymarket says secured funds and pledges top fundraising target",
+      "Google researchers’ Bitcoin quantum attack scenario needs up to 37 machines",
+      "Bitcoin’s race to PQAI: Will it upgrade in time?"
     ],
     "security": [
-      "Zcash poll sees near-unanimous support for quantum security measures",
-      "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
-      "CZ urges clear quantum security deadlines, warns of short-term disruption"
+      "Ethereum Foundation declares ‘war mode’ to fast-track quantum security",
+      "Megaport confirms 5 Latitude.sh servers breached amid crypto theft claims",
+      "Crypto hacks nearly triple as AI reshapes the hunt for security flaws: Immunefi"
     ],
     "ai": [
-      "Higher interest rates will hurt AI, gold and Bitcoin: Alice Liu",
-      "ApeChain plans restart after $9.9M exploit and OpenAI security checks",
-      "Singapore’s largest bank opens its gold vault to retail with 1-gram tokens"
+      "Polymarket says secured funds and pledges top fundraising target",
+      "Bitcoin’s race to PQAI: Will it upgrade in time?",
+      "AI anxiety and housing costs push young US adults toward speculation"
     ],
     "general": [
-      "Zcash poll sees near-unanimous support for quantum security measures",
-      "Qivalis begins euro stablecoin rollout on Ethereum with select partners",
-      "ApeChain plans restart after $9.9M exploit and OpenAI security checks"
+      "Polymarket says secured funds and pledges top fundraising target",
+      "Ethereum Foundation, Bitmine back decentralization policy group as regulators debate DeFi",
+      "Ethereum Foundation declares ‘war mode’ to fast-track quantum security"
     ]
   },
   "airdropPillars": [
