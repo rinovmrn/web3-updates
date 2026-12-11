@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-11T06:19:28.914Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-11T19:08:11.935Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
-      "Ledger users urged to update devices over Bitcoin Taproot flaw",
-      "Coinbase sets January deadline for Bitcoin quantum security upgrades"
+      "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
+      "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
+      "Ledger says Bitcoin Taproot flaw was patched in November"
     ],
     "security": [
+      "Washington state judge rules Coinbase staking is not a security",
       "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-      "US bill targets anonymous access to foreign AI hacking tools",
-      "Spoofed claim portals and phishing ads continue circulating across social feeds."
+      "US bill targets anonymous access to foreign AI hacking tools"
     ],
     "ai": [
-      "Anthropic warns it may be unable to stop AI from deploying itself",
-      "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
-      "Dolomite’s USD1 pool has less than a cent available for withdrawals"
+      "THORChain proposal offers nodes a way to turn away illicit funds",
+      "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+      "Bitcoin extends losses as AI financing fears hit Asian stocks"
     ],
     "general": [
-      "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-      "Lagarde calls digital euro ‘much better’ than stablecoins as EU talks advance",
-      "Stablecoin rails and L1/L2 cross-border payment settlement continue expanding."
+      "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+      "Washington state judge rules Coinbase staking is not a security",
+      "Coinbase sets January deadline for Bitcoin quantum security upgrades"
     ]
   },
   "airdropPillars": [
