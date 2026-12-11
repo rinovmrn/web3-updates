@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-10T17:50:39.062Z",
-  "session": "Scheduled Digest",
+  "updatedAt": "2026-12-11T06:19:28.914Z",
+  "session": "Morning Brief (10:00 WIB)",
   "sectors": {
     "market": [
-      "US inflation holds at 3.7%, offers little relief for battered crypto markets",
-      "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
-      "Ethereum Foundation sets first Kernel funding review for Q2 2027"
+      "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
+      "Ledger users urged to update devices over Bitcoin Taproot flaw",
+      "Coinbase sets January deadline for Bitcoin quantum security upgrades"
     ],
     "security": [
+      "Coinbase sets January deadline for Bitcoin quantum security upgrades",
       "US bill targets anonymous access to foreign AI hacking tools",
-      "Binance Hack Pushed Crypto &#39;Up the Agenda,&#39; Says Global Watchdog FATF",
-      "Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security"
+      "Spoofed claim portals and phishing ads continue circulating across social feeds."
     ],
     "ai": [
-      "Dolomite’s USD1 pool has less than a cent available for withdrawals",
-      "US bill targets anonymous access to foreign AI hacking tools",
-      "Fed raises rates by 25 basis points, projects further hikes in 2027"
+      "Anthropic warns it may be unable to stop AI from deploying itself",
+      "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
+      "Dolomite’s USD1 pool has less than a cent available for withdrawals"
     ],
     "general": [
+      "Coinbase sets January deadline for Bitcoin quantum security upgrades",
       "Lagarde calls digital euro ‘much better’ than stablecoins as EU talks advance",
-      "Polymarket says secured funds and pledges top fundraising target",
-      "Ethereum Foundation, Bitmine back decentralization policy group as regulators debate DeFi"
+      "Stablecoin rails and L1/L2 cross-border payment settlement continue expanding."
     ]
   },
   "airdropPillars": [
