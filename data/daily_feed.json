@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-11T19:08:11.935Z",
-  "session": "Scheduled Digest",
+  "updatedAt": "2026-12-12T06:16:35.173Z",
+  "session": "Morning Brief (10:00 WIB)",
   "sectors": {
     "market": [
+      "US lawmaker moves to block CFTC’s prediction market framework",
       "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
-      "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-      "Ledger says Bitcoin Taproot flaw was patched in November"
+      "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook"
     ],
     "security": [
+      "Ledger finds 7 more apps affected by private key vulnerability",
       "Washington state judge rules Coinbase staking is not a security",
-      "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-      "US bill targets anonymous access to foreign AI hacking tools"
+      "Coinbase sets January deadline for Bitcoin quantum security upgrades"
     ],
     "ai": [
       "THORChain proposal offers nodes a way to turn away illicit funds",
