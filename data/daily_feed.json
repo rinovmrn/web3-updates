@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-13T04:58:46.391Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-13T17:09:07.547Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
+      "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
       "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
-      "US lawmaker moves to block CFTC’s prediction market framework",
-      "Bitcoin eyes $45K as oil tumbles, tech stocks rebound"
+      "US lawmaker moves to block CFTC’s prediction market framework"
     ],
     "security": [
+      "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
       "Ledger finds 7 more apps affected by private key vulnerability",
-      "Washington state judge rules Coinbase staking is not a security",
-      "Coinbase sets January deadline for Bitcoin quantum security upgrades"
+      "Washington state judge rules Coinbase staking is not a security"
     ],
     "ai": [
+      "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
       "Coinbase chief Armstrong says crypto will become preferred currency of AI",
-      "THORChain proposal offers nodes a way to turn away illicit funds",
-      "Blockchain.com among first crypto exchanges registered by Nigerian SEC"
+      "THORChain proposal offers nodes a way to turn away illicit funds"
     ],
     "general": [
+      "Sports betting reportedly linked to increases in US bankruptcy, suicide",
       "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
-      "Washington state judge rules Coinbase staking is not a security",
-      "Coinbase sets January deadline for Bitcoin quantum security upgrades"
+      "Washington state judge rules Coinbase staking is not a security"
     ]
   },
   "airdropPillars": [
