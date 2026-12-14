@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-13T17:09:07.547Z",
-  "session": "Scheduled Digest",
+  "updatedAt": "2026-12-14T04:04:08.931Z",
+  "session": "Morning Brief (10:00 WIB)",
   "sectors": {
     "market": [
-      "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-      "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
-      "US lawmaker moves to block CFTC’s prediction market framework"
+      "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
+      "Bitcoin snaps 9-week losing streak with nearly 3% gain",
+      "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest"
     ],
     "security": [
       "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
@@ -13,9 +13,9 @@
       "Washington state judge rules Coinbase staking is not a security"
     ],
     "ai": [
+      "Bitcoin snaps 9-week losing streak with nearly 3% gain",
       "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
-      "Coinbase chief Armstrong says crypto will become preferred currency of AI",
-      "THORChain proposal offers nodes a way to turn away illicit funds"
+      "Coinbase chief Armstrong says crypto will become preferred currency of AI"
     ],
     "general": [
       "Sports betting reportedly linked to increases in US bankruptcy, suicide",
