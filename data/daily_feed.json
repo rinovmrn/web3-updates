@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-14T04:04:08.931Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-14T18:43:27.406Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
-      "Bitcoin snaps 9-week losing streak with nearly 3% gain",
-      "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest"
+      "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
+      "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
+      "Bitwise lines up 10 crypto ETPs for Italy’s retail market"
     ],
     "security": [
       "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
@@ -13,14 +13,14 @@
       "Washington state judge rules Coinbase staking is not a security"
     ],
     "ai": [
-      "Bitcoin snaps 9-week losing streak with nearly 3% gain",
-      "Australian PM to discuss wave of cyberattacks with AI chiefs at G-20",
-      "Coinbase chief Armstrong says crypto will become preferred currency of AI"
+      "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
+      "Bitwise lines up 10 crypto ETPs for Italy’s retail market",
+      "Bitcoin snaps 9-week losing streak with nearly 3% gain"
     ],
     "general": [
-      "Sports betting reportedly linked to increases in US bankruptcy, suicide",
-      "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
-      "Washington state judge rules Coinbase staking is not a security"
+      "UK launches inquiry into stablecoins, digital pound and tokenization",
+      "Japan’s SBI and Upbit’s banking partner eye cross-border stablecoin payments",
+      "Sports betting reportedly linked to increases in US bankruptcy, suicide"
     ]
   },
   "airdropPillars": [
