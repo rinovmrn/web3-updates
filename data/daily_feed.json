@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-16T14:00:29.377Z",
-  "session": "Evening Recap (20:00 WIB)",
+  "updatedAt": "2026-12-16T21:28:22.202Z",
+  "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Ethereum staking holds up despite 1.5M ETH exit queue: Figment",
-      "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
-      "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns"
+      "Commodity markets split on 24/7 trading as crypto platforms gain ground",
+      "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+      "Bitcoin sinks below $43K as investors pull $780M from ETFs"
     ],
     "security": [
       "Ledger traces private key vulnerability to operating system bug",
       "Crypto hackers shatter theft records with $9.6B haul in 2026: CertiK",
-      "‘Rip that bandaid off’: Vitalik Buterin pitches 160-bit Ethereum security"
+      "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw"
     ],
     "ai": [
-      "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
-      "Ethereum tests faster staking exits as $2B in ETH awaits withdrawal",
-      "Google Cloud shuts down blockchain node services amid institutional push"
+      "Commodity markets split on 24/7 trading as crypto platforms gain ground",
+      "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+      "Dutch Senate passes tax reform, keeps crypto subject to unrealized gains tax"
     ],
     "general": [
       "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
