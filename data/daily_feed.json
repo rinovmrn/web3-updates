@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-16T06:13:05.990Z",
-  "session": "Morning Brief (10:00 WIB)",
+  "updatedAt": "2026-12-16T14:00:29.377Z",
+  "session": "Evening Recap (20:00 WIB)",
   "sectors": {
     "market": [
-      "Ava Labs CEO denies promoting prediction markets amid Turkey probe",
-      "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
-      "Bitcoin dormant for 15 years moves at record pace: Galaxy"
+      "Ethereum staking holds up despite 1.5M ETH exit queue: Figment",
+      "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
+      "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns"
     ],
     "security": [
       "Ledger traces private key vulnerability to operating system bug",
@@ -13,9 +13,9 @@
       "‘Rip that bandaid off’: Vitalik Buterin pitches 160-bit Ethereum security"
     ],
     "ai": [
+      "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
       "Ethereum tests faster staking exits as $2B in ETH awaits withdrawal",
-      "Google Cloud shuts down blockchain node services amid institutional push",
-      "AI listings could suck oxygen from crypto for 6 months: Bybit CEO"
+      "Google Cloud shuts down blockchain node services amid institutional push"
     ],
     "general": [
       "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
