@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-15T22:45:39.484Z",
-  "session": "Scheduled Digest",
+  "updatedAt": "2026-12-16T06:13:05.990Z",
+  "session": "Morning Brief (10:00 WIB)",
   "sectors": {
     "market": [
-      "Bitcoin dormant for 15 years moves at record pace: Galaxy",
-      "WisdomTree secures SEC relief for tokenized ETF shares",
-      "Ethereum tests faster staking exits as $2B in ETH awaits withdrawal"
+      "Ava Labs CEO denies promoting prediction markets amid Turkey probe",
+      "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
+      "Bitcoin dormant for 15 years moves at record pace: Galaxy"
     ],
     "security": [
       "Ledger traces private key vulnerability to operating system bug",
@@ -18,9 +18,9 @@
       "AI listings could suck oxygen from crypto for 6 months: Bybit CEO"
     ],
     "general": [
+      "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
       "WisdomTree secures SEC relief for tokenized ETF shares",
-      "Bank of England lays out final terms for sterling stablecoins",
-      "US stablecoin rules could push Circle and SoFi toward Treasurys"
+      "Bank of England lays out final terms for sterling stablecoins"
     ]
   },
   "airdropPillars": [
