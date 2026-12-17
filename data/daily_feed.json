@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-17T09:22:44.726Z",
+  "updatedAt": "2026-12-17T18:09:35.814Z",
   "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
-      "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
-      "Commodity markets split on 24/7 trading as crypto platforms gain ground"
+      "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+      "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+      "Solana co-founder eyes quantum-resistant block finality in Q1 2027"
     ],
     "security": [
-      "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
-      "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
-      "Vitalik Buterin Says Ethereum Should Move to 160-Bit Security as AI Threat Looms"
+      "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+      "Fireblocks claims its security tool prevented $500M in potential crypto theft",
+      "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw"
     ],
     "ai": [
-      "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
-      "SEC staff says certain DeFi lending activities don’t require registration",
-      "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist"
+      "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+      "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+      "Crypto ETFs face uncertain 2027 recovery after billions in US outflows"
     ],
     "general": [
-      "SEC staff says certain DeFi lending activities don’t require registration",
-      "Robinhood joins crypto firms seeking US national bank charters",
-      "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says"
+      "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+      "Fireblocks claims its security tool prevented $500M in potential crypto theft",
+      "SEC staff says certain DeFi lending activities don’t require registration"
     ]
   },
   "airdropPillars": [
