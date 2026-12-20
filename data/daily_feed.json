@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T09:05:12.991Z",
+  "updatedAt": "2026-12-20T17:34:13.689Z",
   "session": "Scheduled Digest",
   "sectors": {
     "market": [
+      "Ethereum wallets should be quantum-safe without moving funds in 2027",
       "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-      "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
-      "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum"
+      "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high"
     ],
     "security": [
       "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express",
@@ -13,14 +13,14 @@
       "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis"
     ],
     "ai": [
+      "How the fight against financial crime is helping criminals",
       "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
-      "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-      "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high"
+      "Texas adopts new power grid fees for Bitcoin miners, AI data centers"
     ],
     "general": [
+      "Ethereum wallets should be quantum-safe without moving funds in 2027",
       "French Parliament passes 2027 budget without stablecoin swap tax",
-      "SEC staff grants relief for Bullish, Equiniti stock tokenization",
-      "Bitget secures Dubai license for spot and margin crypto trading"
+      "SEC staff grants relief for Bullish, Equiniti stock tokenization"
     ]
   },
   "airdropPillars": [
