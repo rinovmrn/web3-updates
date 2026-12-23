@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-22T19:45:26.056Z",
+  "updatedAt": "2026-12-23T09:39:53.637Z",
   "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
-      "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
-      "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin"
+      "China takes another swing at Bitcoin mining, this time targets rig production",
+      "Gemini expands prediction market business as crypto trading slows",
+      "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data"
     ],
     "security": [
+      "Governments take services offline as AI hackers threaten Christmas",
       "Bitcoin wallet provider Casa warns of phishing after customer data breach",
-      "TAC bridge suffers 3rd security breach of 2026 as token plunges 88%",
       "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months"
     ],
     "ai": [
-      "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
-      "Banks vs crypto: Who is more resilient to AI and quantum threats?",
-      "Eclipse announces wind-down 2 years after mainnet launch"
+      "Governments take services offline as AI hackers threaten Christmas",
+      "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
+      "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data"
     ],
     "general": [
-      "VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout",
-      "Banks vs crypto: Who is more resilient to AI and quantum threats?",
-      "Bitcoin wallet provider Casa warns of phishing after customer data breach"
+      "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
+      "Crypto exchange Paribu to cover losses after hot wallet theft",
+      "VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout"
     ]
   },
   "airdropPillars": [
