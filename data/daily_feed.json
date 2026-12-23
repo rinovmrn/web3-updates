@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-23T09:39:53.637Z",
+  "updatedAt": "2026-12-23T19:24:42.853Z",
   "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "China takes another swing at Bitcoin mining, this time targets rig production",
-      "Gemini expands prediction market business as crypto trading slows",
-      "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data"
+      "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
+      "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
+      "Ethereum devs back PQ Orbit for post-quantum consensus upgrade"
     ],
     "security": [
       "Governments take services offline as AI hackers threaten Christmas",
-      "Bitcoin wallet provider Casa warns of phishing after customer data breach",
-      "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months"
+      "North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months",
+      "Coinbase Drops Identity Verification Provider After Customer Data Breach"
     ],
     "ai": [
-      "Governments take services offline as AI hackers threaten Christmas",
-      "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
-      "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data"
+      "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
+      "Bitcoin pares gains after rallying to $49K on Anthropic quantum review",
+      "Governments take services offline as AI hackers threaten Christmas"
     ],
     "general": [
-      "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
-      "Crypto exchange Paribu to cover losses after hot wallet theft",
-      "VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout"
+      "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
+      "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+      "Paribu puts hot wallet theft at $13.6M as withdrawals resume"
     ]
   },
   "airdropPillars": [
