@@ -1,26 +1,26 @@
 {
-  "updatedAt": "2026-12-29T20:33:47.129Z",
+  "updatedAt": "2026-12-30T10:24:43.920Z",
   "session": "Scheduled Digest",
   "sectors": {
     "market": [
-      "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
-      "Bitcoin faces $45K downside risk as US Treasury yields climb",
-      "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card"
+      "21Shares to shutter 9 US crypto ETFs in January",
+      "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+      "Solana lender Save to shut down after exploit, citing AI security risks"
     ],
     "security": [
-      "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
-      "Coinbase hacker began prepping 19 months before attack: BitOK",
-      "Bitget Wallet denies breach after discovery of fake AI agent tools"
+      "Bittensor stops producing blocks amid suspected crypto exploit",
+      "Coinbase confirms $87.5M loss from Christmas Day exploit",
+      "Solana lender Save to shut down after exploit, citing AI security risks"
     ],
     "ai": [
-      "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
-      "Bitget Wallet denies breach after discovery of fake AI agent tools",
-      "Ethereum L2 HPP to shut down mainnet, migrate to Base"
+      "Bittensor stops producing blocks amid suspected crypto exploit",
+      "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
+      "Solana lender Save to shut down after exploit, citing AI security risks"
     ],
     "general": [
-      "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
-      "Bitget Wallet denies breach after discovery of fake AI agent tools",
-      "Ethereum L2 HPP to shut down mainnet, migrate to Base"
+      "Polygon’s $1T stablecoin year follows shift toward payments",
+      "Solana lender Save to shut down after exploit, citing AI security risks",
+      "Ethereum to pause attester slashing amid AI security concerns"
     ]
   },
   "airdropPillars": [
